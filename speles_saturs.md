@@ -69,99 +69,99 @@ Piecu minūšu starpbrīdis tev nav pietiekams, jo pa ceļam uz nākamo lekciju 
 
 ## 2. Desmit jautājumi un atbilžu varianti
 
-Tabulās norādītais tips domāts izstrādei; spēlētājam to nerādīsim pirms rezultāta.
+Tabulās saglabāti visi iepriekš apstiprinātie pilnie formulējumi un to īsākas versijas, ko izmantosim pie fotoattēliem. Īsie teksti ir sagatavoti, saglabājot katras atbildes nozīmi un punktu piešķiršanu. Tabulās norādītais tips domāts izstrādei; spēlētājam to nerādīsim pirms rezultāta.
 
 ### 1. Ir plkst. 8.45, un pēc 15 minūtēm sākas lekcija. Ko tu dari?
 
-| Atbilde | Tips |
-| --- | --- |
-| Vēl pēdējo reizi pielaboju šodienas prezentāciju. | Canva perfekcionists |
-| Vēl esmu gultā. | Plkst. 23.59 leģenda |
-| Mēģinu atcerēties, kāpēc vakar tik ilgi paliku Pigā. | Pigas karalis |
-| Jau stāvu akadēmijas gaitenī un runājos ar kursabiedriem. | Akadēmijas sociālais tauriņš |
+| Apstiprinātā pilnā atbilde | Īsais teksts spēles kartītē | Tips |
+| --- | --- | --- |
+| Vēl pēdējo reizi pielaboju šodienas prezentāciju. | Vēl pielaboju šodienas prezentāciju. | Canva perfekcionists |
+| Vēl esmu gultā. | Vēl esmu gultā. | Plkst. 23.59 leģenda |
+| Mēģinu atcerēties, kāpēc vakar tik ilgi paliku Pigā. | Atceros vakardienu Pigā. | Pigas karalis |
+| Jau stāvu akadēmijas gaitenī un runājos ar kursabiedriem. | Runājos ar kursabiedriem gaitenī. | Akadēmijas sociālais tauriņš |
 
 ### 2. Pasniedzējs paziņo par jaunu grupu darbu. Ko tu uzņemies?
 
-| Atbilde | Tips |
-| --- | --- |
-| Piedāvāju veidot prezentāciju. | Canva perfekcionists |
-| Sadalu pienākumus un izveidoju darba plānu. | Pasākumu dvēsele |
-| Sāku ģenerēt projekta idejas. | Ideju vulkāns |
-| Mēģinu atrast cilvēkus, ar kuriem gribētu kopā strādāt. | Akadēmijas sociālais tauriņš |
+| Apstiprinātā pilnā atbilde | Īsais teksts spēles kartītē | Tips |
+| --- | --- | --- |
+| Piedāvāju veidot prezentāciju. | Veidoju prezentāciju. | Canva perfekcionists |
+| Sadalu pienākumus un izveidoju darba plānu. | Sadalu pienākumus un plānoju darbu. | Pasākumu dvēsele |
+| Sāku ģenerēt projekta idejas. | Ģenerēju projekta idejas. | Ideju vulkāns |
+| Mēģinu atrast cilvēkus, ar kuriem gribētu kopā strādāt. | Meklēju grupas biedrus. | Akadēmijas sociālais tauriņš |
 
 ### 3. Pēkšņi tiek atcelta lekcija. Ko tu dari?
 
-| Atbilde | Tips |
-| --- | --- |
-| Aizeju apskatīt kādu izstādi. | Kultūras gardēdis |
-| Beidzot varu pabeigt darbu, kas bija jānodod vakar. | Plkst. 23.59 leģenda |
-| Paņemu kladi un pierakstu visas idejas, kas man pēdējā laikā ienākušas prātā. | Ideju vulkāns |
-| Meklēju, kur palikuši pārējie kursabiedri. | Akadēmijas sociālais tauriņš |
+| Apstiprinātā pilnā atbilde | Īsais teksts spēles kartītē | Tips |
+| --- | --- | --- |
+| Aizeju apskatīt kādu izstādi. | Aizeju uz izstādi. | Kultūras gardēdis |
+| Beidzot varu pabeigt darbu, kas bija jānodod vakar. | Pabeidzu vakardienas darbu. | Plkst. 23.59 leģenda |
+| Paņemu kladi un pierakstu visas idejas, kas man pēdējā laikā ienākušas prātā. | Pierakstu kladē jaunās idejas. | Ideju vulkāns |
+| Meklēju, kur palikuši pārējie kursabiedri. | Meklēju pārējos kursabiedrus. | Akadēmijas sociālais tauriņš |
 
 ### 4. Rīt ir pasaules literatūras seminārs. Kā gatavojies?
 
-| Atbilde | Tips |
-| --- | --- |
-| Atrodu interesantus citātus un mēģinu izprast to nozīmi. | Kultūras gardēdis |
-| Izlasīšu rīt no rīta, braucot uz akadēmiju. | Plkst. 23.59 leģenda |
-| Izveidoju skaistu un pārskatāmu konspektu. | Canva perfekcionists |
-| Izdomāju pēc iespējas neparastāku semināra jautājumu. | Ideju vulkāns |
+| Apstiprinātā pilnā atbilde | Īsais teksts spēles kartītē | Tips |
+| --- | --- | --- |
+| Atrodu interesantus citātus un mēģinu izprast to nozīmi. | Meklēju citātus un to nozīmi. | Kultūras gardēdis |
+| Izlasīšu rīt no rīta, braucot uz akadēmiju. | Lasīšu rīt, braucot uz akadēmiju. | Plkst. 23.59 leģenda |
+| Izveidoju skaistu un pārskatāmu konspektu. | Veidoju skaistu konspektu. | Canva perfekcionists |
+| Izdomāju pēc iespējas neparastāku semināra jautājumu. | Izdomāju neparastu semināra jautājumu. | Ideju vulkāns |
 
 ### 5. Kopā ar filmu skolas studentiem jāveido reklāma. Ar ko sāc?
 
-| Atbilde | Tips |
-| --- | --- |
-| Izveidoju noskaņu kolāžu. | Canva perfekcionists |
-| Man jau ir ideja reklāmas sižetam! | Ideju vulkāns |
-| Sāku meklēt filmēšanas lokācijas un organizēt filmēšanu. | Pasākumu dvēsele |
-| Es pazīstu kādu, kurš varētu mums palīdzēt! | Akadēmijas sociālais tauriņš |
+| Apstiprinātā pilnā atbilde | Īsais teksts spēles kartītē | Tips |
+| --- | --- | --- |
+| Izveidoju noskaņu kolāžu. | Veidoju noskaņu kolāžu. | Canva perfekcionists |
+| Man jau ir ideja reklāmas sižetam! | Izdomāju reklāmas sižetu. | Ideju vulkāns |
+| Sāku meklēt filmēšanas lokācijas un organizēt filmēšanu. | Meklēju lokācijas un organizēju filmēšanu. | Pasākumu dvēsele |
+| Es pazīstu kādu, kurš varētu mums palīdzēt! | Pazīstu kādu, kurš var palīdzēt! | Akadēmijas sociālais tauriņš |
 
 ### 6. Kas visbiežāk novērš tavu uzmanību lekcijas laikā?
 
-| Atbilde | Tips |
-| --- | --- |
-| Prātā ienāk jauna projekta ideja. | Ideju vulkāns |
-| Sāku plānot vakaru kopā ar draugiem. | Pigas karalis |
-| Domāju, kā labāk noformēt pasniedzēja prezentāciju. | Canva perfekcionists |
-| Atceros par visiem darbiem, kuri vēl jānodod, un sāku tos pildīt turpat lekcijas laikā. | Plkst. 23.59 leģenda |
+| Apstiprinātā pilnā atbilde | Īsais teksts spēles kartītē | Tips |
+| --- | --- | --- |
+| Prātā ienāk jauna projekta ideja. | Prātā ienāk jauna projekta ideja. | Ideju vulkāns |
+| Sāku plānot vakaru kopā ar draugiem. | Plānoju vakaru ar draugiem. | Pigas karalis |
+| Domāju, kā labāk noformēt pasniedzēja prezentāciju. | Pārdomāju pasniedzēja prezentācijas dizainu. | Canva perfekcionists |
+| Atceros par visiem darbiem, kuri vēl jānodod, un sāku tos pildīt turpat lekcijas laikā. | Atceros nepabeigtos darbus un sāku tos pildīt lekcijā. | Plkst. 23.59 leģenda |
 
 ### 7. Ir ceturtdienas vakars, bet rīt no rīta ir lekcija. Kādi plāni?
 
-| Atbilde | Tips |
-| --- | --- |
-| Šovakar uz Pigu, par rītdienu domāšu rīt. | Pigas karalis |
-| Aizeju uz kādu izrādi vai kino seansu. | Kultūras gardēdis |
-| Eju palīdzēt kādā pasākumā, jo man patīk redzēt, kas notiek aizkulisēs. | Pasākumu dvēsele |
-| Noskaidroju, ko šovakar dara pārējie kursabiedri. | Akadēmijas sociālais tauriņš |
+| Apstiprinātā pilnā atbilde | Īsais teksts spēles kartītē | Tips |
+| --- | --- | --- |
+| Šovakar uz Pigu, par rītdienu domāšu rīt. | Šovakar uz Pigu, par rītdienu domāšu rīt. | Pigas karalis |
+| Aizeju uz kādu izrādi vai kino seansu. | Eju uz izrādi vai kino. | Kultūras gardēdis |
+| Eju palīdzēt kādā pasākumā, jo man patīk redzēt, kas notiek aizkulisēs. | Eju palīdzēt pasākuma aizkulisēs. | Pasākumu dvēsele |
+| Noskaidroju, ko šovakar dara pārējie kursabiedri. | Noskaidroju kursabiedru vakara plānus. | Akadēmijas sociālais tauriņš |
 
 ### 8. Tu apmeklē kultūras pasākumu. Kam pievērs vislielāko uzmanību?
 
-| Atbilde | Tips |
-| --- | --- |
-| Pasākuma plakātiem un vizuālajai identitātei. | Canva perfekcionists |
-| Tam, kā pasākums ir noorganizēts. | Pasākumu dvēsele |
-| Pasākuma konceptam un mākslinieciskajam saturam. | Kultūras gardēdis |
-| Tam, kur visi dosies pēc pasākuma. | Pigas karalis |
+| Apstiprinātā pilnā atbilde | Īsais teksts spēles kartītē | Tips |
+| --- | --- | --- |
+| Pasākuma plakātiem un vizuālajai identitātei. | Plakātiem un vizuālajai identitātei. | Canva perfekcionists |
+| Tam, kā pasākums ir noorganizēts. | Pasākuma organizēšanai. | Pasākumu dvēsele |
+| Pasākuma konceptam un mākslinieciskajam saturam. | Konceptam un mākslinieciskajam saturam. | Kultūras gardēdis |
+| Tam, kur visi dosies pēc pasākuma. | Tam, kur visi dosies pēc pasākuma. | Pigas karalis |
 
 ### 9. Ir plkst. 23.30, un līdz pusnaktij jānodod grupu darbs. Ko tu dari?
 
-| Atbilde | Tips |
-| --- | --- |
-| Pārbaudu, vai visi ir izpildījuši savas daļas. | Pasākumu dvēsele |
-| Vēl meklēju kādu labu citātu, ar ko papildināt darbu. | Kultūras gardēdis |
-| Atveru jaunu enerģijas dzērienu un beidzot sāku rakstīt. | Plkst. 23.59 leģenda |
-| Esmu jau ārpus mājām, mēģinu darbu iesniegt telefonā. | Pigas karalis |
-| Man pēkšņi rodas ideja, kā visu darbu varētu uztaisīt vēl labāk. | Ideju vulkāns |
+| Apstiprinātā pilnā atbilde | Īsais teksts spēles kartītē | Tips |
+| --- | --- | --- |
+| Pārbaudu, vai visi ir izpildījuši savas daļas. | Pārbaudu, vai visi izpildījuši savas daļas. | Pasākumu dvēsele |
+| Vēl meklēju kādu labu citātu, ar ko papildināt darbu. | Meklēju vēl kādu labu citātu. | Kultūras gardēdis |
+| Atveru jaunu enerģijas dzērienu un beidzot sāku rakstīt. | Atveru enerģijas dzērienu un sāku rakstīt. | Plkst. 23.59 leģenda |
+| Esmu jau ārpus mājām, mēģinu darbu iesniegt telefonā. | Iesniedzu darbu telefonā, esot ārpus mājām. | Pigas karalis |
+| Man pēkšņi rodas ideja, kā visu darbu varētu uztaisīt vēl labāk. | Izdomāju, kā visu darbu vēl uzlabot. | Ideju vulkāns |
 
 ### 10. Ir pagājuši pieci gadi kopš akadēmijas absolvēšanas. Kur sevi redzi?
 
-| Atbilde | Tips |
-| --- | --- |
-| Organizēju savu festivālu. | Pasākumu dvēsele |
-| Strādāju muzejā vai kūrēju izstādes. | Kultūras gardēdis |
-| Joprojām visu izdaru pēdējā brīdī, tikai tagad man par to maksā. | Plkst. 23.59 leģenda |
-| Man pieder pašam sava izklaides vieta, kur vakaros pulcējas visi draugi. | Pigas karalis |
-| Pazīstu tik daudz cilvēku kultūras nozarē, ka man vairs pat nav nepieciešams CV. | Akadēmijas sociālais tauriņš |
+| Apstiprinātā pilnā atbilde | Īsais teksts spēles kartītē | Tips |
+| --- | --- | --- |
+| Organizēju savu festivālu. | Organizēju savu festivālu. | Pasākumu dvēsele |
+| Strādāju muzejā vai kūrēju izstādes. | Strādāju muzejā vai kūrēju izstādes. | Kultūras gardēdis |
+| Joprojām visu izdaru pēdējā brīdī, tikai tagad man par to maksā. | Visu izdaru pēdējā brīdī, tikai tagad par samaksu. | Plkst. 23.59 leģenda |
+| Man pieder pašam sava izklaides vieta, kur vakaros pulcējas visi draugi. | Man pieder sava vakara izklaides vieta. | Pigas karalis |
+| Pazīstu tik daudz cilvēku kultūras nozarē, ka man vairs pat nav nepieciešams CV. | Pazīstu tik daudz cilvēku nozarē, ka CV vairs nevajag. | Akadēmijas sociālais tauriņš |
 
 ## 3. Punktu piešķiršanas loģika
 
