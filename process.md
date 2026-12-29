@@ -39,15 +39,36 @@ MI palīdzēja ģenerēt idejas, salīdzināt platformas, izdomāt iespējamas s
 
 Izvēlēta projekta tēma un izveidots repozitorijs ar sākotnējo dokumentāciju. Kods vēl nav rakstīts, aplikācijas funkcijas nav testētas.
 
+## 2. posms – spēles satura izstrāde (29.12.2026.)
+
+### Pieņemtie lēmumi un labojumi
+
+- Pārveidojām studentu tipu nosaukumus, lai tie skanētu latviskāk, personīgāk un humoristiskāk. Pievienojām Akadēmijas sociālo tauriņu, bet Kafejnīcu iemītnieku aizstājām ar Pigas karali. Plkst. 23.59 leģendas aprakstu papildinājām ar enerģijas dzēriena detaļu.
+- Samazinājām sākotnēji plānoto jautājumu skaitu līdz desmit, lai spēlētājiem neapniktu tests. Astoņiem jautājumiem ir četras atbildes, diviem – piecas.
+- Pārskatījām atbildes, ņemot vērā reālo pirmā kursa RI studentu ikdienu. Atmetām jautājumu, kas pieņēma, ka visi raksta kursa čatā. Atbildes par filmu veidošanu un regulāru pasākumu plānošanu pielāgojām studentu faktiskajai pieredzei.
+- Sākotnējā punktu sistēmā katra atbilde piešķir divus punktus atbilstošajam tipam. Dokumentācijas sagatavošanas laikā pārbaudījām, ka katrs tips pārstāvēts vienādi – sešās atbildēs. Ja ir vienāds lielākais punktu skaits, plānots papildu izšķirošais jautājums.
+- Ierosināju katrai atbildei pievienot fotoattēlu, lai spēlētājiem būtu mazāk jālasa. Plānojam apvienot 2000. gadu digitālās kameras noskaņu ar īsiem atbilžu parakstiem. Šis papildinājums paredzēts pēc pirmā funkcionālā prototipa.
+
+### MI izmantošana
+
+MI piedāvāja studentu tipus, aprakstus, jautājumus un punktu struktūru. Es izvēlējos un laboju nosaukumus, ierosināju pievienot Pigas karali un sociālo tauriņu, samazināju jautājumu skaitu un precizēju to formulējumus, balstoties uz mūsu studiju ikdienu. Tāpat ierosināju atbilžu fotoattēlus.
+
+### Rezultāts
+
+Apstiprināti septiņi studentu tipi un 10 jautājumi ar 42 atbilžu variantiem. Aplikācijas kods, attēli un darbības testi vēl nav izstrādāti.
+
+- [Apstiprinātais spēles saturs](speles_saturs.md)
+- [MI sarunas pieraksts par spēles satura izstrādi](AI/02_speles_satura_izstrade.md)
+
 ## Nākamie darbi
 
 - [x] Izvēlēties tēmu un nosaukumu.
 - [x] Izveidot GitHub repozitoriju.
 - [x] Dokumentēt idejas attīstību.
-- [ ] Izveidot spēles jautājumus un atbilžu variantus.
-- [ ] Precizēt studentu tipus un punktu piešķiršanas principu.
+- [x] Izveidot spēles jautājumus un atbilžu variantus.
+- [x] Precizēt studentu tipus un punktu piešķiršanas principu.
 - [ ] Izvēlēties un sagatavot programmēšanas vidi.
 - [ ] Izstrādāt pirmo Python prototipu.
 - [ ] Testēt prototipu un dokumentēt kļūdas.
-- [ ] Izveidot tēla veidošanas interfeisu un gala kartīti.
+- [ ] Izveidot tēla veidošanas interfeisu, atbilžu fotoattēlu kartītes un gala kartīti.
 - [ ] Publicēt gatavo aplikāciju un sagatavoties aizstāvēšanai.
