@@ -1,0 +1,21 @@
+{% macro avatars(tels, preview=false) %}
+<div class="avatars" {% if preview %}id="tela-priekskatijums"{% endif %}
+     data-ada="{{ tels.ada }}" data-frizura="{{ tels.frizura }}"
+     data-mati="{{ tels.mati }}" data-apgerbs="{{ tels.apgerbs }}"
+     data-apavi="{{ tels.apavi }}" data-aksesuars="{{ tels.aksesuars }}"
+     role="img" aria-label="Izveidotais studenta tēls">
+  <div class="lelles-ena"></div>
+  <div class="mati-aizmugure"></div><div class="copite"></div>
+  <div class="kaja kaja-k"></div><div class="kaja kaja-l"></div>
+  <div class="kurpe kurpe-k"></div><div class="kurpe kurpe-l"></div>
+  <div class="roka roka-k"></div><div class="roka roka-l"></div>
+  <div class="kakls"></div><div class="apaksa"></div><div class="augsa"><span></span></div>
+  <div class="auss auss-k"></div><div class="auss auss-l"></div>
+  <div class="galva"><span class="acs acs-k"></span><span class="acs acs-l"></span><span class="vaigs vaigs-k"></span><span class="vaigs vaigs-l"></span><span class="mute"></span></div>
+  <div class="mati-prieksa"></div>
+  <div class="aks-brilles"><i></i><i></i></div>
+  <div class="aks-austinas"><i></i><i></i></div>
+  <div class="aks-soma"><span>RI</span></div>
+  <div class="aks-kamera"><span></span></div>
+</div>
+{% endmacro %}

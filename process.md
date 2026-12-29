@@ -82,6 +82,25 @@ V1 kods sagatavots un automātiski pārbaudīts. Nākamais solis ir palaist liet
 
 [MI sarunas pieraksts: pirmā prototipa izveide](AI/03_pirma_versija.md)
 
+## 4. posms – pirmā prototipa izmēģināšana un V2.1 (29.12.2026.)
+
+### Pirmās versijas izmēģināšana
+
+Codespaces terminālī izpildīju `git pull`, `python -m pip install -r requirements.txt` un `python app.py`. Aplikācija veiksmīgi atvērās. Terminālī Flask parādīja brīdinājumu par izstrādes serveri; noskaidrojām, ka tā nav kļūda. Izmēģināju spēli un norādīju, ka esošais aplikācijas formāts man patīk, tāpēc to saglabāsim un papildināsim.
+
+### V2.1 izmaiņas
+
+- Pirms 10 jautājumiem pievienota tēla izveides sadaļa ar izvēlēm: ādas tonis, frizūra, matu krāsa, apģērbs, apavi un aksesuārs. Lietotājs var ievadīt arī vārdu vai iesauku (nav obligāti). Izveides priekšskatījumu maina neliels JavaScript skripts, bet izvēļu pārbaudi un saglabāšanu nodrošina Python/Flask. Tēla izskats neietekmē punktus.
+- Pievienota somas sadaļa, kurā no 7 priekšmetiem jāizvēlas tieši trīs. Katrs priekšmets dod vienu papildpunktu saistītajam tipam. Kopā ar atbildēm iespējami 23 punkti.
+- Gala rezultātā redzams izveidotais tēls, izvēlētais vārds, somas saturs, studenta tips, humoristiskais apraksts un superspēja.
+- Saglabājām desmit apstiprinātos jautājumus un īsos atbilžu tekstus, punktu pamatloģiku un V1 navigācijas/krāsu stilu.
+
+### Pārbaudes
+
+`python -m unittest -v`: visas 9 pārbaudes veiksmīgas. Papildus V1 pārbaudēm pārbaudīta tēla izvēļu validācija, obligāta trīs atšķirīgu somas priekšmetu izvēle, nepareizu priekšmetu noraidīšana un somas papildpunkti. Jaunais interfeiss vēl jāpārbauda Codespaces pārlūkprogrammā. Fotoattēli tiks pievienoti atsevišķā vizuālās izstrādes solī.
+
+[MI sarunas pieraksts par V2.1](AI/04_tels_un_soma.md)
+
 ## Nākamie darbi
 
 - [x] Izvēlēties tēmu un nosaukumu.
@@ -92,6 +111,8 @@ V1 kods sagatavots un automātiski pārbaudīts. Nākamais solis ir palaist liet
 - [x] Izvēlēties un sagatavot programmēšanas vidi.
 - [x] Izstrādāt pirmo Python prototipu.
 - [x] Veikt V1 automātiskās pārbaudes.
-- [ ] Izmēģināt prototipu Codespaces pārlūkprogrammā un dokumentēt lietotāja pieredzi.
-- [ ] Izveidot tēla veidošanas interfeisu, atbilžu fotoattēlu kartītes un gala kartīti.
+- [x] Izmēģināt prototipu Codespaces pārlūkprogrammā un dokumentēt lietotāja pieredzi.
+- [x] Izveidot tēla veidošanas interfeisu, somas sadaļu un gala kartīti.
+- [ ] Vizuāli pārbaudīt V2.1 Codespaces.
+- [ ] Pievienot atbilžu fotoattēlu kartītes.
 - [ ] Publicēt gatavo aplikāciju un sagatavoties aizstāvēšanai.

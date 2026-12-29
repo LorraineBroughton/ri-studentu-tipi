@@ -67,14 +67,19 @@ python -m unittest -v
 - `templates/spele.html` – spēles interfeiss.
 - `static/stils.css` – izskats un pielāgošanās ekrāna platumam.
 - `requirements.txt` – nepieciešamā Flask bibliotēka.
-- `test_spele.py` – septiņas automātiskās pārbaudes.
+- `test_spele.py` – deviņas automātiskās pārbaudes.
+- `tels.py` – avatara izvēļu saraksts un pārbaude.
+- `templates/tels.html` – atkārtoti izmantojamais tēla zīmējums.
+- `static/izvele.js` – tēla priekšskatījums un somas izvēļu skaitītājs pārlūkā.
+- `static/foto.css` – atbilžu fotoattēlu stili.
 
 V1 spēles sesija ir atsevišķa katram pārlūkam. Publicējot Vercel, jāiestata stabila slepenā vides mainīgā `SECRET_KEY` vērtība; to neglabājam repozitorijā.
 
 ## Izstrādes posmi
 
 - V1: vienkāršs tests ar jautājumiem, punktu sistēmu un rezultātu (izstrādāts; automātiskās pārbaudes izturētas).
-- V2: tēla izveide, somas izvēles, retro interfeiss, atbilžu fotoattēlu kartītes un personalizēta rezultāta kartīte.
+- V2.1: tēla izveide, somas izvēles, retro interfeiss un personalizēta rezultāta kartīte (izstrādāts; automātiskās pārbaudes izturētas).
+- V2.2: atbilžu fotoattēlu kartītes un vizuāls uzlabojums (izstrādē).
 - V3: papildu iespējas, piemēram, lejupielādējama kartīte un kopīgā statistika, ja tās būs vajadzīgas un īstenojamas.
 
 Pēc katra posma pārbaudīsim, kas darbojas, un dokumentēsim izmaiņas. Aizstāvēšanā svarīgāka ir izpratne par izstrādes procesu nekā funkciju skaits.
@@ -87,4 +92,6 @@ Pēc katra posma pārbaudīsim, kas darbojas, un dokumentēsim izmaiņas. Aizst�
 - [MI sarunas pieraksts: spēles satura izstrāde](AI/02_speles_satura_izstrade.md)
 - [MI sarunas pieraksts: pirmā Python prototipa izveide](AI/03_pirma_versija.md)
 
-**Pašreizējais statuss:** V1 Python prototips izstrādāts un izturējis septiņas automātiskās pārbaudes. Vizuālā pārbaude Codespaces pārlūkprogrammā un publicēšana vēl jāveic. Avataru un fotoattēlu kartītes pievienosim V2.
+- [MI sarunas pieraksts: tēla un somas sadaļas izveide](AI/04_tels_un_soma.md)
+
+**Pašreizējais statuss:** V1 prototips veiksmīgi palaists Codespaces. V2.1 pievienots pielāgojams tēls, somas priekšmetu izvēle un personalizēts rezultāts; deviņas automātiskās pārbaudes izturētas. V2.1 vēl jāizmēģina pašai Codespaces, fotoattēlu kartītes un publicēšana vēl izstrādē.

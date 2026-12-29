@@ -5,6 +5,7 @@ import unittest
 
 from app import app
 from logika import JAUTAJUMI, TIPI, aprekinat_punktus, lideri
+from tels import NOKLUSEJUMS
 
 
 def izveleties_tipam(tips):
@@ -16,6 +17,12 @@ class SpelesTests(unittest.TestCase):
     def setUp(self):
         app.config["TESTING"] = True
         self.client = app.test_client()
+
+    def sagatavot_speletaju(self, klients=None):
+        klients = klients or self.client
+        klients.post("/sakt")
+        klients.post("/tels", data={**NOKLUSEJUMS, "vards": "Tests"})
+        klients.post("/soma", data={"prieksmets": ["canva", "idejas", "socialais"]})
 
     def test_datu_sadalijums(self):
         self.assertEqual(len(JAUTAJUMI), 10)
@@ -32,7 +39,7 @@ class SpelesTests(unittest.TestCase):
 
     def test_spelet_no_sakuma_lidz_rezultatam(self):
         self.assertEqual(self.client.get("/").status_code, 200)
-        self.client.post("/sakt")
+        self.sagatavot_speletaju()
         izveles = izveleties_tipam("canva")
         for q in JAUTAJUMI:
             n = q["id"]
@@ -43,16 +50,16 @@ class SpelesTests(unittest.TestCase):
         lapa = self.client.get("/rezultats")
         self.assertIn("Canva perfekcionists", lapa.get_data(as_text=True))
         self.client.post("/sakt")
-        self.assertTrue(self.client.get("/rezultats").location.endswith("/jautajums/1"))
+        self.assertTrue(self.client.get("/rezultats").location.endswith("/tels"))
 
     def test_nederiga_atbilde_un_jautajumu_izlaisana(self):
-        self.client.post("/sakt")
+        self.sagatavot_speletaju()
         self.assertEqual(self.client.post("/jautajums/1", data={"atbilde": "999"}).status_code, 400)
         self.assertEqual(self.client.post("/jautajums/1", data={}).status_code, 400)
         self.assertTrue(self.client.get("/jautajums/5").location.endswith("/jautajums/1"))
 
     def test_atgriesanas_un_atbildes_maina(self):
-        self.client.post("/sakt")
+        self.sagatavot_speletaju()
         self.client.post("/jautajums/1", data={"atbilde": 1})
         self.client.post("/jautajums/2", data={"atbilde": 1})
         self.client.post("/jautajums/1", data={"atbilde": 2})
@@ -67,17 +74,43 @@ class SpelesTests(unittest.TestCase):
             if len(vienadi) > 1:
                 break
         self.assertGreater(len(vienadi), 1)
+        self.sagatavot_speletaju()
         with self.client.session_transaction() as sesija:
             sesija["atbildes"] = atbildes
+            sesija["soma"] = []
         self.assertIn("Kura frāze", self.client.get("/rezultats").get_data(as_text=True))
         self.assertEqual(self.client.post("/rezultats", data={"tips": "neeksiste"}).status_code, 400)
         rezultats = self.client.post("/rezultats", data={"tips": vienadi[0]}, follow_redirects=True)
         self.assertIn(TIPI[vienadi[0]]["nosaukums"], rezultats.get_data(as_text=True))
 
+    def test_tela_un_somas_izvele(self):
+        self.client.post("/sakt")
+        self.assertTrue(self.client.get("/jautajums/1").location.endswith("/tels"))
+        # Nederīga frizūra netiek saglabāta.
+        self.assertEqual(self.client.post("/tels", data={**NOKLUSEJUMS, "frizura":"nederiga"}).status_code, 400)
+        self.client.post("/tels", data={**NOKLUSEJUMS, "vards":"Tests"})
+        self.assertTrue(self.client.get("/jautajums/1").location.endswith("/soma"))
+        self.assertEqual(self.client.post("/soma", data={"prieksmets": ["canva"]}).status_code, 400)
+        self.assertEqual(self.client.post("/soma", data={"prieksmets": ["canva","canva","idejas"]}).status_code, 400)
+        self.assertEqual(self.client.post("/soma", data={"prieksmets": ["canva","idejas","neeksiste"]}).status_code, 400)
+        self.client.post("/soma", data={"prieksmets": ["canva","idejas","socialais"]})
+        self.assertEqual(self.client.get("/jautajums/1").status_code, 200)
+        with self.client.session_transaction() as sesija:
+            self.assertEqual(sesija["vards"], "Tests")
+            self.assertEqual(len(sesija["soma"]), 3)
+
+    def test_somas_punkti(self):
+        atbildes = izveleties_tipam("canva")
+        b = aprekinat_punktus(atbildes)
+        a = aprekinat_punktus(atbildes, ["canva", "idejas", "piga"])
+        self.assertEqual(sum(a.values()), 23)
+        self.assertEqual(a["canva"], b["canva"] + 1)
+        self.assertEqual(a["socialais"], b["socialais"])
+
     def test_dazadi_speletaji(self):
         otrs = app.test_client()
-        self.client.post("/sakt")
-        otrs.post("/sakt")
+        self.sagatavot_speletaju()
+        self.sagatavot_speletaju(otrs)
         self.client.post("/jautajums/1", data={"atbilde": 1})
         with otrs.session_transaction() as sesija:
             self.assertEqual(sesija["atbildes"], {})

@@ -1,3 +1,4 @@
+{% from "tels.html" import avatars %}
 <!doctype html>
 <html lang="lv">
 <head>
@@ -5,6 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kāds RI studentu tips esi tu?</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='stils.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='foto.css') }}">
+  <script defer src="{{ url_for('static', filename='izvele.js') }}"></script>
 </head>
 <body>
   <main class="logs">
@@ -17,12 +20,65 @@
         <section class="sakums">
           <div class="rotajums" aria-hidden="true">✧ ★ ✧</div>
           <h1>Kāds RI studentu tips esi tu?</h1>
-          <p>10 jautājumi par dzīvi akadēmijā. Atklāj savu studenta tipu!</p>
+          <p>Izveido savu tēlu, sakrāmē somu un atklāj, kāds RI students esi tu!</p>
           <form method="post" action="{{ url_for('sakt') }}">
             <button type="submit" class="poga galvena">Sāc spēli!</button>
           </form>
           <p class="mazs">Humoristisks personības tests.</p>
         </section>
+
+      {% elif skats == 'tels' %}
+        <h1 class="jautajums">Izveido savu tēlu</h1>
+        {% if kluda %}<p class="kluda" role="alert">{{ kluda }}</p>{% endif %}
+        <form method="post" id="tela-forma">
+          <div class="tela-darbnica">
+            <div class="tela-laukums">{{ avatars(tels, true) }}</div>
+            <div class="tela-izveles">
+              <label class="ievade">Tavs vārds vai iesauka (nav obligāti)
+                <input type="text" name="vards" maxlength="24" value="{{ vards }}" placeholder="Ieraksti vārdu">
+              </label>
+              <div class="tela-rezgis">
+                {% for atslega, (virsraksts, varianti) in izveles.items() %}
+                  <label class="ievade">{{ virsraksts }}
+                    <select name="{{ atslega }}" data-tela-izvele="{{ atslega }}">
+                      {% for vertiba, nosaukums in varianti.items() %}
+                        <option value="{{ vertiba }}" {% if tels[atslega] == vertiba %}selected{% endif %}>{{ nosaukums }}</option>
+                      {% endfor %}
+                    </select>
+                  </label>
+                {% endfor %}
+              </div>
+            </div>
+          </div>
+          <div class="navigacija">
+            <a class="poga otra" href="{{ url_for('sakums') }}">← Sākums</a>
+            <button type="submit" class="poga galvena">Tālāk →</button>
+          </div>
+        </form>
+
+      {% elif skats == 'soma' %}
+        <h1 class="jautajums">Sakrāmē savu somu</h1>
+        <p>Izvēlies <strong>trīs</strong> priekšmetus, bez kuriem nevari iztikt studijās.</p>
+        {% if kluda %}<p class="kluda" role="alert">{{ kluda }}</p>{% endif %}
+        <form method="post" id="somas-forma">
+          <p class="somas-skaititajs" aria-live="polite"><span id="somas-skaits">{{ izvele|length }}</span> / 3 izvēlēti</p>
+          <fieldset>
+            <legend class="tikai-lasitajam">Izvēlies trīs priekšmetus</legend>
+            <div class="somas-rezgis">
+              {% for identifikators, tips in tipi.items() %}
+                <label class="somas-kartite">
+                  <input type="checkbox" name="prieksmets" value="{{ identifikators }}" {% if identifikators in izvele %}checked{% endif %}>
+                  <span class="somas-ikona" aria-hidden="true">{{ ikonas[identifikators] }}</span>
+                  <span>{{ tips.prieksmets }}</span>
+                </label>
+              {% endfor %}
+            </div>
+          </fieldset>
+          <div class="navigacija">
+            <a class="poga otra" href="{{ url_for('tela_izveide') }}">← Atpakaļ</a>
+            <button type="submit" class="poga galvena" id="somas-talāk">Sākt jautājumus →</button>
+          </div>
+        </form>
 
       {% elif skats == 'jautajums' %}
         <div class="solis">
@@ -34,12 +90,13 @@
         <form method="post" class="atbildes-forma">
           <fieldset>
             <legend class="tikai-lasitajam">Izvēlies vienu atbildi</legend>
-            <div class="atbilzu-rezgis">
+            <div class="atbilzu-rezgis foto-rezgis">
               {% for atbilde in jautajums.atbildes %}
-                <label class="atbildes-kartite">
-                  <input type="radio" name="atbilde" value="{{ atbilde.id }}" required
+                <label class="atbildes-kartite foto-kartite" title="{{ atbilde.teksts }}">
+                  <span class="atbildes-foto foto-{{ numurs }}-{{ atbilde.id }}" aria-hidden="true"></span>
+                  <span class="atbildes-rinda"><input type="radio" name="atbilde" value="{{ atbilde.id }}" required
                          {% if izvele == atbilde.id %}checked{% endif %}>
-                  <span>{{ atbilde.iss }}</span>
+                  <span>{{ atbilde.iss }}</span></span>
                 </label>
               {% endfor %}
             </div>
@@ -48,7 +105,7 @@
             {% if numurs > 1 %}
               <a class="poga otra" href="{{ url_for('jautajums', numurs=numurs-1) }}">← Atpakaļ</a>
             {% else %}
-              <a class="poga otra" href="{{ url_for('sakums') }}">← Sākums</a>
+              <a class="poga otra" href="{{ url_for('soma') }}">← Atpakaļ uz somu</a>
             {% endif %}
             <button class="poga galvena" type="submit">{{ 'Uzzināt rezultātu' if numurs == kopskaits else 'Tālāk →' }}</button>
           </div>
@@ -70,7 +127,7 @@
             </div>
           </fieldset>
           <div class="navigacija">
-            <a class="poga otra" href="{{ url_for('jautajums', numurs=10) }}">← Atpakaļ</a>
+            <a class="poga otra" href="{{ url_for('jautajums', numurs=kopskaits) }}">← Atpakaļ</a>
             <button type="submit" class="poga galvena">Uzzināt rezultātu</button>
           </div>
         </form>
@@ -78,11 +135,9 @@
       {% elif skats == 'rezultats' %}
         <section class="rezultats">
           <div class="rotajums" aria-hidden="true">✧ ★ ✧</div>
-          <p class="rezultata-etikete">Tavs RI studentu tips ir...</p>
+          <p class="rezultata-etikete">{% if vards %}{{ vards }}, {% endif %}tavs RI studentu tips ir...</p>
           <h1>{{ tips.nosaukums }}</h1>
-          <p>{{ tips.apraksts }}</p>
-          <div class="fraze">„{{ tips.fraze }}”</div>
-          <p><strong>Superspēja:</strong> {{ tips.speja }}</p>
+          <div class="rezultata-kartite"><div class="tela-laukums rezultata-tels">{{ avatars(tels) }}<p class="rezultata-vards">{{ vards or "RI students" }}</p></div><div class="rezultata-apraksts"><p>{{ tips.apraksts }}</p><div class="fraze">„{{ tips.fraze }}”</div><p><strong>Superspēja:</strong> {{ tips.speja }}</p></div></div><div class="rezultata-soma"><strong>Tavā somā</strong><div class="rezultata-prieksmeti">{% for id in soma %}<span title="{{ visi_tipi[id].prieksmets }}"><span aria-hidden="true">{{ ikonas[id] }}</span> {{ visi_tipi[id].prieksmets }}</span>{% endfor %}</div></div>
           <details>
             <summary>Apskatīt iegūtos punktus</summary>
             <ul class="punkti">

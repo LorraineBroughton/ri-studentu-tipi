@@ -8,7 +8,7 @@ TIPI = {tips["id"]: tips for tips in DATI["tipi"]}
 JAUTAJUMI = DATI["jautajumi"]
 
 
-def aprekinat_punktus(atbildes):
+def aprekinat_punktus(atbildes, soma=()):
     """Atbilžu vārdnīca: jautājuma numurs -> izvēlētās atbildes numurs."""
     punkti = {tips: 0 for tips in TIPI}
     for jautajums in JAUTAJUMI:
@@ -16,6 +16,10 @@ def aprekinat_punktus(atbildes):
         for atbilde in jautajums["atbildes"]:
             if atbilde["id"] == izvele:
                 punkti[atbilde["tips"]] += 2
+    # Katrs atšķirīgs somas priekšmets dod vienu papildpunktu.
+    for tips in set(soma):
+        if tips in punkti:
+            punkti[tips] += 1
     return punkti
 
 

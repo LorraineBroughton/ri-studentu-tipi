@@ -4,6 +4,7 @@ import os
 import secrets
 from flask import Flask, abort, redirect, render_template, request, session, url_for
 from logika import JAUTAJUMI, TIPI, aprekinat_punktus, lideri
+from tels import IZVELES, NOKLUSEJUMS, nolasit_telu
 
 app = Flask(__name__)
 # Lokālai testēšanai pietiek ar nejaušu atslēgu. Vercel jānorāda stabila SECRET_KEY.
@@ -23,15 +24,74 @@ def sakums():
 def sakt():
     session.clear()
     session["atbildes"] = {}
-    return redirect(url_for("jautajums", numurs=1))
+    return redirect(url_for("tela_izveide"))
+
+
+@app.route("/tels", methods=["GET", "POST"])
+def tela_izveide():
+    if "atbildes" not in session:
+        return redirect(url_for("sakums"))
+
+    tels = session.get("tels", NOKLUSEJUMS)
+    vards = session.get("vards", "")
+    if request.method == "POST":
+        jaunais = nolasit_telu(request.form)
+        vards = request.form.get("vards", "").strip()[:24]
+        if jaunais is None:
+            return render_template("spele.html", skats="tels", tels=tels,
+                                   vards=vards, izveles=IZVELES,
+                                   kluda="Lūdzu, pārbaudi tēla izvēles."), 400
+        session["tels"] = jaunais
+        session["vards"] = vards
+        return redirect(url_for("soma"))
+    return render_template("spele.html", skats="tels", tels=tels,
+                           vards=vards, izveles=IZVELES)
+
+
+SOMAS_IKONAS = {"canva": "💻", "pasakumi": "📅", "kultura": "📷",
+                "termini": "⚡", "piga": "🕶️", "idejas": "📓", "socialais": "📱"}
+
+
+@app.route("/soma", methods=["GET", "POST"])
+def soma():
+    if "atbildes" not in session:
+        return redirect(url_for("sakums"))
+    if "tels" not in session:
+        return redirect(url_for("tela_izveide"))
+
+    izvele = session.get("soma", [])
+    kluda = None
+    if request.method == "POST":
+        izvele = request.form.getlist("prieksmets")
+        if len(izvele) != 3 or len(set(izvele)) != 3 or any(t not in TIPI for t in izvele):
+            kluda = "Izvēlies tieši trīs dažādus priekšmetus."
+        else:
+            session["soma"] = izvele
+            session.pop("izskirts", None)
+            return redirect(url_for("jautajums", numurs=1))
+    return render_template("spele.html", skats="soma", tipi=TIPI,
+                           ikonas=SOMAS_IKONAS, izvele=izvele, kluda=kluda,
+                           tels=session["tels"]), 400 if kluda else 200
+
+
+def nepabeigta_sagatavosanas_sadalas():
+    """Pirms jautājumiem obligāti jāizveido tēls un soma."""
+    if "atbildes" not in session:
+        return "sakums"
+    if "tels" not in session:
+        return "tela_izveide"
+    if "soma" not in session:
+        return "soma"
+    return None
 
 
 @app.route("/jautajums/<int:numurs>", methods=["GET", "POST"])
 def jautajums(numurs):
     if not 1 <= numurs <= len(JAUTAJUMI):
         abort(404)
-    if "atbildes" not in session:
-        return redirect(url_for("sakums"))
+    trukst = nepabeigta_sagatavosanas_sadalas()
+    if trukst:
+        return redirect(url_for(trukst))
 
     atbildes = session["atbildes"]
     # Neļaujam izlaist iepriekšējos jautājumus.
@@ -61,13 +121,14 @@ def jautajums(numurs):
 
 @app.route("/rezultats", methods=["GET", "POST"])
 def rezultats():
-    if "atbildes" not in session:
-        return redirect(url_for("sakums"))
+    trukst = nepabeigta_sagatavosanas_sadalas()
+    if trukst:
+        return redirect(url_for(trukst))
     atbildes = session["atbildes"]
     for numurs in range(1, len(JAUTAJUMI) + 1):
         if str(numurs) not in atbildes:
             return redirect(url_for("jautajums", numurs=numurs))
-    punkti = aprekinat_punktus(atbildes)
+    punkti = aprekinat_punktus(atbildes, session["soma"])
     vienadi = lideri(punkti)
 
     if request.method == "POST":
@@ -80,11 +141,13 @@ def rezultats():
     tips = session.get("izskirts")
     if len(vienadi) > 1 and tips not in vienadi:
         return render_template("spele.html", skats="izskirts",
-                               varianti=[TIPI[t] for t in vienadi])
+                               varianti=[TIPI[t] for t in vienadi], kopskaits=len(JAUTAJUMI))
     if len(vienadi) == 1:
         tips = vienadi[0]
     return render_template("spele.html", skats="rezultats", tips=TIPI[tips],
-                           punkti=punkti, visi_tipi=TIPI)
+                           punkti=punkti, visi_tipi=TIPI, tels=session["tels"],
+                           vards=session.get("vards", ""), soma=session["soma"],
+                           ikonas=SOMAS_IKONAS)
 
 
 if __name__ == "__main__":
