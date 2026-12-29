@@ -41,6 +41,10 @@ Studente apstiprināja satura variantu un lūdza to saglabāt repozitorijā.
 
 **MI:** Atbalstīja fotoattēlu kartīšu ideju un 2000. gadu digitālās kameras estētiku. Piedāvāja to ieviest pēc pirmā funkcionālā prototipa, saglabājot īsu, skaidru atbilžu tekstu. Attēli vēl nav izstrādāti.
 
+**Studente:** „Jā, saglabāja visas iepriekšējās atbildes, ko apstiprināju, tikai, varbūt, tās mazliet saīsinam”
+
+**MI:** Saglabāja dokumentācijā gan pilnos apstiprinātos atbilžu variantus, gan īsākus parakstus spēles fotoattēlu kartītēm. Atbilžu nozīme, skaits un punktu sadalījums nav mainīts.
+
 ## Rezultāts
 
 Apstiprināti septiņi RI studentu tipi un 10 jautājumi. Atbilžu sadalījums ir vienmērīgs. Spēles satura dokumentācijā saglabāti punkti, iespējamā vienādu rezultātu risināšana un attēlu kartīšu iecere.
