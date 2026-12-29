@@ -38,6 +38,7 @@
     c.clearRect(0,0,canvas.width,canvas.height);c.scale(canvas.width/400,canvas.height/400);
     c.lineJoin="round";c.lineCap="round";
     const skin=adas[t.ada]||adas.gaisa, apgerbs=drapes[t.apgerbs]||drapes.dzemperis;
+    const rokuKrasa=["dzemperis","zakete","dzinsi"].includes(t.apgerbs)?apgerbs:skin;
     const path=(d,fill,stroke=ink,w=2)=>{
       const p=new Path2D(d);if(fill){c.fillStyle=fill;c.fill(p)}if(stroke){c.lineWidth=w;c.strokeStyle=stroke;c.stroke(p)}
     };
@@ -151,8 +152,8 @@
     }
     function hands(x,y,w){
       if(mode==="galds"){
-        path("M 120 265 Q 113 279 "+(x-8)+" "+(y-5)+" L "+(x+3)+" "+(y+5)+" Q 131 293 133 265 Z",skin,ink,1.4);
-        path("M 280 265 Q 287 279 "+(x+w+8)+" "+(y-5)+" L "+(x+w-3)+" "+(y+5)+" Q 269 293 267 265 Z",skin,ink,1.4);
+        path("M 120 265 Q 113 279 "+(x-8)+" "+(y-5)+" L "+(x+3)+" "+(y+5)+" Q 131 293 133 265 Z",rokuKrasa,ink,1.4);
+        path("M 280 265 Q 287 279 "+(x+w+8)+" "+(y-5)+" L "+(x+w-3)+" "+(y+5)+" Q 269 293 267 265 Z",rokuKrasa,ink,1.4);
       }
       ellipse(x,y,10,6,skin,ink,1.3);ellipse(x+w,y,10,6,skin,ink,1.3)
     }
@@ -255,13 +256,13 @@
         c.closePath();c.clip();actor(49,-4,300);c.restore();
         if(action==="zvans"){
           // Pacelta roka un tālrunis blakus sejai, pārējais tēls ir oriģinālais zīmējums.
-          path("M 239 168 Q 263 165 273 140 L 277 107 Q 283 91 292 104 L 296 147 Q 291 184 257 207 Z",skin,ink,2.2);
+          path("M 239 168 Q 263 165 273 140 L 277 107 Q 283 91 292 104 L 296 147 Q 291 184 257 207 Z",rokuKrasa,ink,2.2);
           path("M 237 166 Q 252 166 260 181 L 248 197 L 235 182 Z",apgerbs,ink,1.5);
           phone(268,71,41,75,"call");ellipse(288,132,7,11,skin,ink,1.4);bubble(26,35,75,60,"chat")
         }else {
           phone(175,213,50,91,action==="iesniegt"?"upload":"chat");
-          path("M 145 181 Q 137 220 179 251 L 181 265 Q 140 259 144 220 L 133 197 Z",skin,ink,1.6);
-          path("M 255 181 Q 263 220 221 251 L 220 265 Q 260 259 256 220 L 267 197 Z",skin,ink,1.6);
+          path("M 145 181 Q 137 220 179 251 L 181 265 Q 140 259 144 220 L 133 197 Z",rokuKrasa,ink,1.6);
+          path("M 255 181 Q 263 220 221 251 L 220 265 Q 260 259 256 220 L 267 197 Z",rokuKrasa,ink,1.6);
           ellipse(179,256,7,10,skin,ink,1.3);ellipse(221,256,7,10,skin,ink,1.3);
           bubble(292,60,78,57,action==="iesniegt"?"check":"notes");if(action==="vakars")spark(43,82,13)
         }

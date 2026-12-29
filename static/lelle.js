@@ -7,9 +7,12 @@
     const v = parseInt(hex.slice(1),16);
     return "#" + [v>>16,(v>>8)&255,v&255].map(x=>Math.max(0,Math.min(255,x+n)).toString(16).padStart(2,"0")).join("");
   };
+  // Sesijā aksesuāri ir saraksts, priekšskatījumā — komatatdalītas vērtības.
+  const piederumi = t => (Array.isArray(t.aksesuars) ? t.aksesuars : String(t.aksesuars || "").split(",")).filter(x => x && x !== "nav");
   function makslinieks(ctx, t) {
     const a=adas[t.ada]||adas.gaisa, h=mati[t.mati]||mati.gaisi;
     const z=t.dzimums==="zens", l=z?2.2:1.75, ink="#4a3749";
+    const ir = piederums => piederumi(t).includes(piederums);
     const p=(d,f,s=ink,w=l)=>{
       const x=new Path2D(d);
       if(f){ctx.fillStyle=f;ctx.fill(x)}
@@ -42,19 +45,28 @@
     } else {
       p("M86 39 Q67 60 78 90 L90 108 L151 106 Q168 89 163 54 Q141 19 86 39 Z",hair);
     }
-    // Siluets: garākas kājas, neliela poza. Dzimuma izvēle maina proporcijas, nevis garderobi.
-    const leftLeg="M93 223 Q91 262 93 305 L87 385 Q86 397 96 400 L108 399 L119 321 L124 248 Z";
-    const rightLeg="M124 232 Q129 268 135 306 L139 387 Q140 402 152 400 L162 397 L159 313 Q157 261 149 224 Z";
-    p(leftLeg,skin);p(rightLeg,skin);
-    // Rokas aiz virsējā apģērba.
-    const leftArm=z?"M83 132 Q75 134 69 154 L61 213 Q61 228 49 248 Q46 257 51 262 Q58 267 65 255 L81 228 L91 171 Z":"M94 133 Q81 130 76 152 L66 210 Q63 229 47 247 Q43 254 49 260 Q56 264 64 254 L83 228 L96 170 Z";
-    const rightArm=z?"M157 133 Q168 136 174 158 L178 211 Q178 232 188 249 Q192 258 184 261 Q177 261 171 247 L159 223 L150 173 Z":"M146 133 Q160 130 166 153 L171 207 Q172 228 189 244 Q195 253 188 260 Q180 264 171 254 L154 228 L143 172 Z";
-    p(leftArm,skin);p(rightArm,skin);
-    p("M50 251 L56 248 M52 256 L58 253 M185 251 L180 247",null,tint(a,-40),1);
-    // T-krekla, kakla un ķermeņa pamatne.
-    p("M108 104 L108 126 Q100 132 94 134 L104 151 L137 151 L146 134 Q134 129 132 124 L132 104 Z",skin);
-    p(z?"M81 134 Q93 127 106 126 Q120 143 134 126 L159 134 L150 176 Q147 201 152 227 L91 227 Q96 200 93 174 Z":"M93 133 Q101 127 108 127 Q120 142 132 127 L147 132 Q150 149 144 166 L137 191 Q143 208 151 230 L91 230 Q98 209 103 191 L96 165 Q89 149 93 133 Z",skin);
-    // Bikses vai svārki: visos dzimumos atļauts izvēlēties jebkuru apģērbu.
+    // Apģērbs, rokas un kājas izmanto vienu simetrijas asi: x = 120.
+    // Vispirms ķermenis, tad piegulošas piedurknes un apģērbs.
+    const spiegel = draw => {ctx.save();ctx.translate(240,0);ctx.scale(-1,1);draw();ctx.restore()};
+    const arm=z
+      ?"M90 132 Q76 133 72 147 L64 194 Q61 218 57 237 L54 244 Q53 251 58 255 Q64 260 70 252 L76 241 Q83 225 87 209 L95 168 Z"
+      :"M94 132 Q81 132 77 145 L72 190 Q70 214 63 234 L61 243 Q59 249 63 253 Q68 258 74 251 L79 241 Q86 226 88 209 L96 167 Z";
+    const drawArm=()=>{
+      p(arm,grad(62,140,96,257,tint(a,7),tint(a,-14)));
+      p(z?"M58 249 L63 244 M62 253 L67 249":"M65 248 L70 243 M68 251 L73 247",null,tint(a,-36),1);
+    };
+    drawArm();spiegel(drawArm);
+    // Kājas bez apģērba vajadzīgas tikai kleitai. Biksēm redzamas vienīgi potītes.
+    if(t.apgerbs==="kleita"){
+      const leg=()=>p("M94 225 Q91 267 92 306 L88 390 Q87 398 96 400 L106 397 L114 315 L120 246 Z",skin);
+      leg();spiegel(leg);
+    }else{
+      const ankle=()=>p("M89 383 L107 383 L106 397 L89 397 Z",skin,ink,1.2);
+      ankle();spiegel(ankle);
+    }
+    p("M108 104 L108 124 Q102 131 93 134 L104 151 L136 151 L147 134 Q138 131 132 124 L132 104 Z",skin);
+    // Nedaudz šaurāka ķermeņa pamatne — tā neizspraucas aiz apģērba.
+    p(z?"M83 135 Q98 129 108 126 Q120 141 132 126 Q142 129 157 135 L148 175 L146 223 L94 223 L92 175 Z":"M94 133 Q102 127 108 126 Q120 141 132 126 Q138 127 146 133 L141 167 L137 191 L145 225 L95 225 L103 191 L99 167 Z",skin);
     let top="#a990cb",bottom="#526c8d",detail="#e8d7f0";
     if(t.apgerbs==="zakete"){top="#665775";bottom="#666777";detail="#f4e5e0"}
     if(t.apgerbs==="krekls"){top="#8da8b2";bottom="#6e89a8";detail="#e8dfd8"}
@@ -62,49 +74,71 @@
     if(t.apgerbs==="dzinsi"){top="#7b97b7";bottom="#c5a5a9";detail="#efe5cc"}
     if(t.apgerbs==="kleita"){
       const skirt=grad(96,210,149,287,"#7d628e","#573f72");
-      p("M100 191 Q120 197 141 191 L166 275 Q141 288 121 282 Q95 290 76 276 Z",skirt);
-      p("M101 199 L93 275 M116 204 L115 280 M134 201 L147 278",null,"#bca1cb",1.5);
-      p("M94 133 Q103 128 108 127 Q118 145 132 127 L146 134 Q151 158 142 177 L141 194 Q120 200 100 194 L99 174 Q92 153 94 133 Z",grad(98,130,143,194,"#e3a9c7","#bd719c"));
-      p("M108 130 Q120 148 132 130 M101 193 Q120 197 141 193",null,"#f8e0ef",1.8);
-      p("M104 147 Q119 155 135 146",null,"#bd719c",1.2);
-    } else {
-      const trouser=grad(90,220,157,390,tint(bottom,17),tint(bottom,-14));
-      p("M94 219 L147 219 Q157 251 158 284 L164 388 Q149 395 136 390 L129 313 L120 255 L111 313 L107 390 Q94 394 85 387 L90 305 Q88 254 94 219 Z",trouser);
-      p("M120 239 L120 255 M95 235 Q102 250 111 248 M145 235 Q139 247 131 250 M99 294 L96 378 M143 299 L149 380",null,tint(bottom,32),1.25);
-      p("M94 223 L147 223 L148 232 L94 232 Z",tint(bottom,-10),"#4e4256",1.2);
+      p("M100 190 Q120 195 140 190 L164 275 Q141 285 120 282 Q99 285 76 275 Z",skirt);
+      p("M101 199 L93 275 M116 202 L115 280 M139 199 L147 275",null,"#bca1cb",1.3);
+      const kleitasAugsa=z
+        ?"M92 131 Q101 127 108 126 Q120 141 132 126 Q139 127 148 131 L148 160 Q142 178 140 191 Q120 197 100 191 Q98 178 92 160 Z"
+        :"M93 132 Q101 127 108 126 Q120 141 132 126 Q139 127 147 132 Q146 150 140 167 L140 191 Q120 197 100 191 L100 167 Q94 150 93 132 Z";
+      p(kleitasAugsa,grad(98,130,142,194,"#e3a9c7","#bd719c"));
+      p("M108 128 Q120 142 132 128 M101 191 Q120 196 139 191",null,"#f8e0ef",1.5);
+      p("M105 149 Q120 154 135 149",null,"#bd719c",1.15);
+    }else{
+      // Simetriskas bikses ar centrētu jostasvietu un pieguļošām starām.
+      const trouser=grad(90,220,150,390,tint(bottom,17),tint(bottom,-14));
+      p("M93 219 L147 219 Q154 251 153 284 L155 388 Q144 393 133 388 L126 312 L120 256 L114 312 L107 388 Q96 393 85 388 L87 284 Q86 251 93 219 Z",trouser);
+      p("M120 239 L120 256 M95 235 Q102 248 111 247 M145 235 Q138 248 129 247 M99 294 L96 378 M141 294 L144 378",null,tint(bottom,31),1.25);
+      p("M93 223 L147 223 L148 232 L92 232 Z",tint(bottom,-10),"#4e4256",1.2);
       oval(120,228,2.4,2.4,"#e2d4b8");
-      const shoulders=z?"M81 133 L103 126 Q119 143 136 126 L159 133 L170 153 L161 180 L147 177 L151 223 Q121 232 91 223 L95 177 L78 178 L70 153 Z":"M92 131 L106 127 Q119 142 134 127 L147 131 L166 151 L157 175 L143 168 L137 191 L148 222 Q119 231 92 222 L103 191 L96 168 L82 176 L73 151 Z";
-      p(shoulders,grad(76,132,161,222,tint(top,22),tint(top,-12)));
+      const garas=t.apgerbs==="dzemperis"||t.apgerbs==="zakete"||t.apgerbs==="dzinsi";
+      const piedurkne=()=>{
+        // Piedurkne seko tai pašai rokas kontūrai, aproce noslēdzas virs plaukstas.
+        const d=z?"M88 132 Q76 133 71 148 L63 194 Q60 220 56 237 Q67 243 77 241 Q84 225 88 210 L98 166 Z":"M94 132 Q81 132 76 146 L71 190 Q69 214 62 234 Q70 242 80 239 Q87 225 89 208 L98 166 Z";
+        p(d,grad(62,142,97,240,tint(top,17),tint(top,-12)));
+        p(z?"M57 235 Q67 240 77 239":"M63 232 Q71 239 80 237",null,tint(top,-27),1.3);
+      };
+      if(garas){piedurkne();spiegel(piedurkne)}
+      const shoulders=z
+        ?"M82 134 Q96 127 107 126 Q120 142 133 126 Q144 127 158 134 Q165 138 171 150 L165 170 Q154 174 145 167 L145 191 L149 223 Q120 227 91 223 L95 191 L95 167 Q86 174 75 170 L69 150 Q75 138 82 134 Z"
+        :"M91 132 Q101 127 107 126 Q120 142 133 126 Q139 127 149 132 Q159 136 165 150 L160 169 Q151 172 144 166 L139 191 Q141 207 147 222 Q120 227 93 222 Q99 207 101 191 L96 166 Q89 172 80 169 L75 150 Q81 136 91 132 Z";
+      const torso=z
+        ?"M83 134 Q96 127 107 126 Q120 142 133 126 Q144 127 157 134 L148 171 L147 192 L149 223 Q120 227 91 223 L93 192 L92 171 Z"
+        :"M91 132 Q101 127 107 126 Q120 142 133 126 Q139 127 149 132 L144 166 L139 191 Q141 207 147 222 Q120 227 93 222 Q99 207 101 191 L96 166 Z";
+      const siluets=garas?torso:shoulders;
+      p(siluets,grad(76,132,164,222,tint(top,20),tint(top,-12)));
       if(t.apgerbs==="krekls"){
-        ctx.save();ctx.clip(new Path2D(shoulders));for(let y=148;y<230;y+=13)p("M70 "+y+" L172 "+(y+3),null,"#f2e7e5",4);ctx.restore();
-        p("M105 128 Q120 144 135 128",null,"#f3e7e3",2.5);
-      } else if(t.apgerbs==="zakete" || t.apgerbs==="dzinsi"){
-        p("M105 128 L135 128 L126 222 L113 222 Z",detail,"#6e5367",1.1);
-        p("M105 127 L89 141 L108 169 L102 180 L117 219 L113 162 Z",tint(top,14),ink,1.3);
-        p("M135 127 L150 140 L130 170 L137 180 L123 220 L127 160 Z",tint(top,14),ink,1.3);
-        p("M91 191 L107 192 M134 192 L149 191 M92 196 L107 197 M134 197 L149 196",null,tint(top,-23),1.25);
-        oval(121,188,2.1,2.1,"#e5cbaa");
-      } else if(t.apgerbs==="dzemperis"){
-        p("M105 131 Q119 148 135 131 L131 151 L108 151 Z",tint(top,-12),ink,1.3);
-        p("M115 153 L114 172 M126 153 L128 172",null,"#f1e4f6",1.45);
-        p("M105 188 L137 188 L141 208 Q120 213 99 207 Z",tint(top,12),tint(top,-27),1.4);
-      } else {
-        p("M104 129 Q119 145 136 129 M103 197 Q120 204 139 197",null,"#a28aaa",1.8);
-        p("M112 149 L119 155 L126 149 L126 156 L119 164 L112 156 Z","#d2b7d5",false);
+        ctx.save();ctx.clip(new Path2D(siluets));
+        for(let y=145;y<230;y+=13)p("M69 "+y+" L171 "+y,null,"#f2e7e5",4);
+        ctx.restore();
+        p("M107 126 Q120 142 133 126",null,"#f3e7e3",2.5);
+        p("M80 167 Q89 170 96 165 M144 165 Q151 170 160 167",null,tint(top,-22),1.3);
+      }else if(t.apgerbs==="zakete"||t.apgerbs==="dzinsi"){
+        p("M107 128 L133 128 L126 222 L114 222 Z",detail,"#6e5367",1.1);
+        p("M107 127 L91 142 L108 166 L102 180 L116 218 L113 162 Z",tint(top,14),ink,1.3);
+        p("M133 127 L149 142 L132 166 L138 180 L124 218 L127 162 Z",tint(top,14),ink,1.3);
+        p("M96 191 L108 192 M132 192 L144 191 M96 196 L108 197 M132 197 L144 196",null,tint(top,-23),1.25);
+        oval(120,190,2.1,2.1,"#e5cbaa");
+      }else if(t.apgerbs==="dzemperis"){
+        p("M107 130 Q120 147 133 130 L130 151 L110 151 Z",tint(top,-12),ink,1.3);
+        p("M115 153 L114 172 M125 153 L126 172",null,"#f1e4f6",1.45);
+        p("M105 188 L135 188 L140 208 Q120 212 100 208 Z",tint(top,12),tint(top,-27),1.4);
+      }else{
+        p("M107 128 Q120 142 133 128 M103 197 Q120 203 137 197",null,"#a28aaa",1.8);
+        p("M113 149 L120 155 L127 149 L127 156 L120 164 L113 156 Z","#d2b7d5",false);
       }
     }
-    // Apavi, veidoti tieši uz pēdām.
+    // Abi apavi atrodas precīzi zem kājām.
     const kurpe=t.apavi==="melni"?"#403545":t.apavi==="roza"?"#d58bac":"#f2e8e4";
-    if(t.apavi==="melni"){
-      p("M86 374 L110 376 L109 399 L118 406 Q119 414 105 416 L75 416 Q70 410 77 402 L86 394 Z",grad(83,377,113,415,"#5d4c61",kurpe));
-      p("M136 376 L162 374 L162 395 Q175 403 175 411 L168 416 L138 416 Q132 412 136 403 Z",grad(139,377,167,415,"#5d4c61",kurpe));
-      p("M77 411 L115 411 M137 411 L174 411 M91 380 L105 380 M140 380 L157 380",null,"#8e7692",2);
-    } else {
-      p("M86 391 L107 392 L109 403 L117 409 Q117 416 107 417 L75 417 Q68 412 77 405 Z",kurpe);
-      p("M138 392 L161 391 L164 402 Q177 408 176 415 L170 417 L138 417 Q133 412 138 403 Z",kurpe);
-      p("M76 413 L114 413 M139 413 L174 413",null,"#fcf3ef",3);
-      p("M88 400 L103 400 M86 404 L104 404 M145 400 L160 400 M145 404 L164 404",null,"#fff4ee",1.8);
-    }
+    const drawShoe=()=>{
+      if(t.apavi==="melni"){
+        p("M86 374 L110 376 L109 399 L118 406 Q119 414 105 416 L75 416 Q70 410 77 402 L86 394 Z",grad(83,377,113,415,"#5d4c61",kurpe));
+        p("M77 411 L115 411 M91 380 L105 380",null,"#8e7692",2);
+      }else{
+        p("M86 390 L107 391 L109 403 L117 409 Q117 416 107 417 L75 417 Q68 412 77 405 Z",kurpe);
+        p("M76 413 L114 413",null,"#fcf3ef",3);
+        p("M88 400 L103 400 M86 404 L104 404",null,"#fff4ee",1.8);
+      }
+    };
+    drawShoe();spiegel(drawShoe);
     // Sejas forma, uzacis, acis un neliels grims.
     oval(87,79,6,9,skin,ink,1.3);oval(153,79,6,9,skin,ink,1.3);
     const face=z?"M88 43 Q101 32 121 32 Q142 32 152 43 L153 76 Q151 91 145 103 L129 116 Q120 119 111 116 L95 104 Q89 92 87 77 Z":"M88 45 Q98 31 120 31 Q142 31 154 45 L154 75 Q152 94 140 106 Q128 118 120 117 Q110 117 100 109 Q88 96 87 76 Z";
@@ -139,23 +173,27 @@
       p("M92 44 Q105 32 120 31 M132 32 Q146 36 154 47 M91 83 Q91 118 93 145 M153 84 Q156 118 151 142",null,tint(h,35),1.5);
     }
     // Piederumi.
-    if(t.aksesuars==="brilles"){
+    if(ir("brilles")){
       p("M92 71 Q102 68 114 72 L115 79 Q113 87 103 87 Q93 87 92 78 Z M126 72 Q138 68 148 71 L148 78 Q147 87 137 87 Q127 87 126 80 Z","#e6d9f833","#443747",2);
       p("M115 75 Q120 72 126 75 M91 74 L86 72 M148 74 L153 72",null,"#443747",2);
-    } else if(t.aksesuars==="austinas"){
+    }
+    if(ir("austinas")){
       p("M83 72 Q75 35 120 29 Q165 35 157 72",null,"#544468",5);
       p("M80 66 Q86 63 89 69 L89 87 Q85 94 80 89 Z M160 66 Q154 63 151 69 L151 87 Q155 94 160 89 Z","#c7a6dd","#544468",2);
-    } else if(t.aksesuars==="soma"){
-      p("M151 163 Q180 164 186 239 M159 165 Q185 181 179 240",null,"#8d6d48",3);
-      p("M162 230 L199 229 L204 275 Q180 285 157 275 Z","#efe1af","#8d6d48",1.6);
+    }
+    if(ir("soma")){
+      p("M148 143 Q165 149 174 185 L183 231 M153 143 Q170 151 179 184 L188 231",null,"#8d6d48",2.6);
+      p("M163 228 L199 228 L203 273 Q180 281 158 273 Z","#efe1af","#8d6d48",1.6);
       p("M166 235 L195 235 M167 271 L194 271",null,"#ccb780",1.2);
       ctx.fillStyle="#8e6e9d";ctx.font="bold 14px Georgia";ctx.textAlign="center";ctx.fillText("RI",181,254);
-    } else if(t.aksesuars==="kamera"){
+    }
+    if(ir("kamera")){
       p("M105 130 Q115 160 120 186 Q128 162 136 130",null,"#4f3d54",2.4);
       p("M101 180 L137 180 L141 202 L99 202 Z","#807487","#4b3b58",1.8);
       oval(120,191,9,9,"#d1c3d6","#4b3b58",1.3);oval(120,191,5.5,5.5,"#5c526e");
       p("M104 184 L111 184 L111 188 L104 188 Z","#f5e6db",false);
-    } else if(t.aksesuars==="auskari"){
+    }
+    if(ir("auskari")){
       oval(89,91,3,7,"#efd08c","#a8875e",1.2);oval(151,91,3,7,"#efd08c","#a8875e",1.2);
     }
   }
@@ -163,7 +201,7 @@
   window.zimetTelu=(canvas, tels, dalja)=>{
     const ctx=canvas.getContext("2d");ctx.clearRect(0,0,canvas.width,canvas.height);
     const piederumuLaukumi = {nav:[79,28,82,100],brilles:[80,59,80,40],austinas:[75,18,90,90],soma:[146,202,67,86],kamera:[93,163,53,49],auskari:[79,58,83,49]};
-    const rect=(dalja==="aksesuars" ? piederumuLaukumi[tels.aksesuars] : laukumi[dalja])||[0,0,240,434];
+    const rect=(dalja==="aksesuars" ? piederumuLaukumi[piederumi(tels)[0] || "nav"] : laukumi[dalja])||[0,0,240,434];
     const scale=Math.min(canvas.width/rect[2],canvas.height/rect[3]);
     ctx.save();ctx.translate((canvas.width-rect[2]*scale)/2,(canvas.height-rect[3]*scale)/2);ctx.scale(scale,scale);ctx.translate(-rect[0],-rect[1]);
     makslinieks(ctx,tels);ctx.restore();

@@ -120,6 +120,33 @@ class SpelesTests(unittest.TestCase):
                 self.client.post(f"/jautajums/{q['id']}", data={"atbilde": izveles[str(q['id'])]})
             self.assertIn(f'data-dzimums="{dzimums}"', self.client.get("/rezultats").get_data(as_text=True))
 
+    def test_vairaki_aksesuari(self):
+        for piederumi in [[], ["brilles"], ["brilles", "soma"],
+                           ["brilles", "soma", "auskari"]]:
+            self.client.post("/sakt")
+            lapa = self.client.get("/tels").get_data(as_text=True)
+            self.assertIn('type="checkbox" name="aksesuars"', lapa)
+            self.assertEqual(self.client.post("/tels", data={**NOKLUSEJUMS, "aksesuars": piederumi}).status_code, 302)
+            with self.client.session_transaction() as sesija:
+                self.assertEqual(sesija["tels"]["aksesuars"], piederumi)
+            self.assertIn(f'data-aksesuars="{",".join(piederumi)}"', self.client.get("/tels").get_data(as_text=True))
+            self.client.post("/soma", data={"prieksmets": ["canva", "idejas", "socialais"]})
+            izveles = izveleties_tipam("canva")
+            for q in JAUTAJUMI:
+                self.client.post(f"/jautajums/{q['id']}", data={"atbilde": izveles[str(q['id'])]})
+            self.assertIn(f'data-aksesuars="{",".join(piederumi)}"', self.client.get("/rezultats").get_data(as_text=True))
+
+    def test_aksesuari_ierobezojums_un_veca_sesija(self):
+        self.client.post("/sakt")
+        for piederumi in [["brilles", "soma", "kamera", "auskari"],
+                           ["brilles", "brilles"], ["nederigs"], ["nav", "soma"]]:
+            self.assertEqual(self.client.post("/tels", data={**NOKLUSEJUMS, "aksesuars": piederumi}).status_code, 400)
+        self.assertEqual(self.client.post("/tels", data={**NOKLUSEJUMS, "aksesuars": ["nav"]}).status_code, 302)
+        with self.client.session_transaction() as sesija:
+            self.assertEqual(sesija["tels"]["aksesuars"], [])
+            sesija["tels"] = {**NOKLUSEJUMS, "aksesuars": "brilles"}
+        self.assertIn('data-aksesuars="brilles"', self.client.get("/tels").get_data(as_text=True))
+
     def test_somas_punkti(self):
         atbildes = izveleties_tipam("canva")
         b = aprekinat_punktus(atbildes)
@@ -150,7 +177,7 @@ class SpelesTests(unittest.TestCase):
     def test_personalizetas_ainas(self):
         # Ikviens no 42 variantiem saņem īsto sesijas tēlu un ainas identifikatoru.
         t = {**NOKLUSEJUMS, "dzimums": "zens", "mati": "roza",
-             "frizura": "cope", "apgerbs": "zakete", "aksesuars": "brilles"}
+             "frizura": "cope", "apgerbs": "zakete", "aksesuars": ["brilles", "soma", "kamera"]}
         self.client.post("/sakt")
         self.client.post("/tels", data=t)
         self.client.post("/soma", data={"prieksmets": ["canva", "idejas", "socialais"]})

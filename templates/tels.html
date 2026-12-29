@@ -1,6 +1,6 @@
 {% macro avatars(tels, preview=false) %}
 <div class="lelle" {% if preview %}id="tela-priekskatijums"{% endif %}
-     {% for atslega, vertiba in tels.items() %}data-{{ atslega }}="{{ vertiba }}" {% endfor %}>
+     {% for atslega, vertiba in tels.items() %}data-{{ atslega }}="{{ vertiba|join(',') if atslega == 'aksesuars' else vertiba }}" {% endfor %}>
   <canvas class="tela-zimejums" width="480" height="868" role="img" aria-label="Izveidotais studenta tēls">Izveidotais studenta tēls</canvas>
 </div>
 {% endmacro %}
@@ -9,10 +9,17 @@
 {% set virsraksts, varianti = izveles[atslega] %}
 <fieldset class="garderobas-grupa">
   <legend>{{ virsraksts }}</legend>
+  {% if atslega == 'aksesuars' %}
+    <p class="aksesuari-norade">Izvēlies līdz 3 aksesuāriem. <span id="aksesuari-skaits" aria-live="polite">{{ tels.aksesuars|length }} / 3</span></p>
+  {% endif %}
   <div class="garderobas-kartites {% if atslega in ['ada','mati'] %}krasu-rezgis{% elif atslega == 'dzimums' %}dzimuma-rezgis{% endif %}">
     {% for vertiba, nosaukums in varianti.items() %}
     <label class="garderobas-kartite">
-      <input type="radio" name="{{ atslega }}" value="{{ vertiba }}" {% if tels[atslega] == vertiba %}checked{% endif %} data-tela-izvele="{{ atslega }}" required>
+      {% if atslega == 'aksesuars' %}
+        <input type="checkbox" name="{{ atslega }}" value="{{ vertiba }}" {% if vertiba in tels[atslega] or (vertiba == 'nav' and not tels[atslega]) %}checked{% endif %} data-tela-izvele="{{ atslega }}">
+      {% else %}
+        <input type="radio" name="{{ atslega }}" value="{{ vertiba }}" {% if tels[atslega] == vertiba %}checked{% endif %} data-tela-izvele="{{ atslega }}" required>
+      {% endif %}
       {% if atslega in ['ada','mati'] %}
         <span class="krasas-paraugs {{ atslega }}-{{ vertiba }}" aria-hidden="true"></span>
       {% elif atslega != 'dzimums' %}

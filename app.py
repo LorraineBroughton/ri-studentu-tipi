@@ -4,7 +4,7 @@ import os
 import secrets
 from flask import Flask, abort, redirect, render_template, request, session, url_for
 from logika import JAUTAJUMI, TIPI, aprekinat_punktus, lideri
-from tels import IZVELES, NOKLUSEJUMS, nolasit_telu
+from tels import IZVELES, nolasit_telu, saglabata_tela_izveles
 
 app = Flask(__name__)
 # Lokālai testēšanai pietiek ar nejaušu atslēgu. Vercel jānorāda stabila SECRET_KEY.
@@ -32,7 +32,7 @@ def tela_izveide():
     if "atbildes" not in session:
         return redirect(url_for("sakums"))
 
-    tels = {**NOKLUSEJUMS, **session.get("tels", {})}
+    tels = saglabata_tela_izveles(session.get("tels"))
     vards = session.get("vards", "")
     if request.method == "POST":
         jaunais = nolasit_telu(request.form)
@@ -40,7 +40,7 @@ def tela_izveide():
         if jaunais is None:
             return render_template("spele.html", skats="tels", tels=tels,
                                    vards=vards, izveles=IZVELES,
-                                   kluda="Lūdzu, pārbaudi tēla izvēles."), 400
+                                   kluda="Lūdzu, pārbaudi tēla izvēles. Vari izvēlēties līdz 3 dažādiem aksesuāriem."), 400
         session["tels"] = jaunais
         session["vards"] = vards
         return redirect(url_for("soma"))
@@ -71,7 +71,7 @@ def soma():
             return redirect(url_for("jautajums", numurs=1))
     return render_template("spele.html", skats="soma", tipi=TIPI,
                            ikonas=SOMAS_IKONAS, izvele=izvele, kluda=kluda,
-                           tels={**NOKLUSEJUMS, **session["tels"]}), 400 if kluda else 200
+                           tels=saglabata_tela_izveles(session["tels"])), 400 if kluda else 200
 
 
 def nepabeigta_sagatavosanas_sadalas():
@@ -104,7 +104,7 @@ def jautajums(numurs):
         izvele = request.form.get("atbilde", type=int)
         if izvele not in [a["id"] for a in dati["atbildes"]]:
             return render_template("spele.html", skats="jautajums", jautajums=dati,
-                           tels={**NOKLUSEJUMS, **session["tels"]},
+                                   tels=saglabata_tela_izveles(session["tels"]),
                                    numurs=numurs, kopskaits=len(JAUTAJUMI),
                                    izvele=atbildes.get(str(numurs)),
                                    kluda="Lūdzu, izvēlies vienu atbildi."), 400
@@ -116,7 +116,7 @@ def jautajums(numurs):
         return redirect(url_for("jautajums", numurs=numurs + 1))
 
     return render_template("spele.html", skats="jautajums", jautajums=dati,
-                           tels={**NOKLUSEJUMS, **session["tels"]},
+                           tels=saglabata_tela_izveles(session["tels"]),
                            numurs=numurs, kopskaits=len(JAUTAJUMI),
                            izvele=atbildes.get(str(numurs)))
 
@@ -147,7 +147,7 @@ def rezultats():
     if len(vienadi) == 1:
         tips = vienadi[0]
     return render_template("spele.html", skats="rezultats", tips=TIPI[tips],
-                           punkti=punkti, visi_tipi=TIPI, tels={**NOKLUSEJUMS, **session["tels"]},
+                           punkti=punkti, visi_tipi=TIPI, tels=saglabata_tela_izveles(session["tels"]),
                            vards=session.get("vards", ""), soma=session["soma"],
                            ikonas=SOMAS_IKONAS)
 

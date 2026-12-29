@@ -144,6 +144,22 @@ Izmantojām jau esošo Canvas tēla zīmēšanas funkciju, nemainot garderobi. F
 
 [MI sarunas pieraksts par V4](AI/07_personalizetas_ainas.md)
 
+## 8. posms – apģērba pielāgošana un vairāki aksesuāri (29.12.2026.)
+
+### Studentes atsauksmes
+
+V4 personalizētās jautājumu ilustrācijas apstiprināju. Rezultāta tēla zīmējumā pamanīju, ka apģērbs vizuāli nedaudz nobīdās, roku novietojums nav dabisks un bikses ne vienmēr precīzi nosedz kājas. Ierosināju pielabot piegulumu un ļaut vienlaikus izvēlēties divus vai trīs aksesuārus.
+
+### V5 uzlabojums
+
+Pārzīmējām roku, kāju, apģērba un apavu kontūras ap kopīgu simetrijas asi. Bikses nosedz kājas, piedurknes seko roku formai, džemperim, žaketei un džinsa jakai pievienotas piegulošas garās piedurknes; soma novietota atbilstošāk plecam. Atļauts izvēlēties līdz trim dažādiem aksesuāriem, arī nevienu. Garderobes kartītes aksesuāru sadaļā darbojas kā atzīmējamas izvēles ar skaitītāju; Python pārbauda izvēļu skaitu un saglabā tās sarakstā. Tas pats tēls ar visiem izvēlētajiem aksesuāriem tiek izmantots jautājumu ainās un rezultātā. Iepriekšējo sesiju viens aksesuārs tiek pārveidots par sarakstu. Jautājumi, foni, atbildes, punktu loģika un somas izvēles nav mainītas.
+
+### Pārbaudes
+
+14 Python/Flask pārbaudes veiksmīgas. Papildu testi pārbauda 0–3 aksesuāru izvēli, nederīgas vai atkārtotas izvēles, četru aksesuāru noraidīšanu, iepriekšējās sesijas atbalstu un izvēļu saglabāšanu līdz rezultātam. Canvas zīmējumus pārbaudījām ar vairākām apģērbu un aksesuāru kombinācijām; V5 vēl jāizmēģina Codespaces pārlūkā.
+
+[MI sarunas pieraksts par V5](AI/08_apgerbs_un_aksesuari.md)
+
 ## Nākamie darbi
 
 - [x] Izvēlēties tēmu un nosaukumu.
@@ -160,7 +176,9 @@ Izmantojām jau esošo Canvas tēla zīmēšanas funkciju, nemainot garderobi. F
 - [x] Pievienot meitenes/zēna izvēli, vizuālo garderobi un vienotā stilā ilustrētās atbildes.
 - [x] Izmēģināt V3 tēla veidošanas sadaļu un apstiprināt tās izskatu.
 - [x] Iesaistīt spēlētāja izveidoto tēlu visās 42 jautājumu ainās.
-- [ ] Vizuāli pārbaudīt V4 Codespaces datorā un telefonā.
+- [x] Izmēģināt V4 personalizētās jautājumu ilustrācijas un novērtēt tēla piegulumu.
+- [x] Pielāgot apģērbu tēlam un ieviest vairāku aksesuāru izvēli.
+- [ ] Vizuāli pārbaudīt V5 Codespaces datorā un telefonā.
 - [x] Pievienot atbilžu fotoattēlu kartītes.
 - [ ] Publicēt gatavo aplikāciju un sagatavoties aizstāvēšanai.
 

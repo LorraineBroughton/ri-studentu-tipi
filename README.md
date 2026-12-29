@@ -67,7 +67,7 @@ python -m unittest -v
 - `templates/spele.html` – spēles interfeiss.
 - `static/stils.css` – izskats un pielāgošanās ekrāna platumam.
 - `requirements.txt` – nepieciešamā Flask bibliotēka.
-- `test_spele.py` – divpadsmit automātiskās pārbaudes.
+- `test_spele.py` – četrpadsmit automātiskās pārbaudes.
 - `tels.py` – avatara izvēļu saraksts un pārbaude.
 - `templates/tels.html` – tēla un vizuālo garderobes izvēļu HTML elementi.
 - `static/lelle.js` – oriģināls slāņains Canvas tēla zīmējums, kas mainās atbilstoši izvēlēm.
@@ -87,7 +87,8 @@ Spēles sesija ir atsevišķa katram pārlūkam. Publicējot Vercel, jāiestata 
 - V2.2: 42 atbilžu fotoattēlu kartītes (izstrādāts; automātiskās pārbaudes izturētas).
 - V3: meitenes un zēna tēls, vizuāla garderobe ar apģērbu kartītēm, garākas modes ilustrācijas proporcijas un 42 grafiskas atbildes (izstrādāts; automātiskās pārbaudes izturētas).
 - V4: spēlētāja izveidotais tēls 42 personalizētās jautājumu ainās; tēla veidošanas sadaļa un punktu loģika nemainīta (izstrādāts; automātiskās pārbaudes izturētas).
-- V5: papildu iespējas, piemēram, lejupielādējama kartīte un kopīgā statistika, ja tās būs vajadzīgas un īstenojamas.
+- V5: uzlabots apģērba piegulums un roku novietojums abiem tēliem, iespējams izvēlēties 0–3 dažādus aksesuārus vienlaikus.
+- V6: papildu iespējas, piemēram, lejupielādējama kartīte un kopīgā statistika, ja tās būs vajadzīgas un īstenojamas.
 
 Pēc katra posma pārbaudīsim, kas darbojas, un dokumentēsim izmaiņas. Aizstāvēšanā svarīgāka ir izpratne par izstrādes procesu nekā funkciju skaits.
 
@@ -107,5 +108,7 @@ Pēc katra posma pārbaudīsim, kas darbojas, un dokumentēsim izmaiņas. Aizst�
 
 - [MI sarunas pieraksts: tēls jautājumu ainās](AI/07_personalizetas_ainas.md)
 
-**Pašreizējais statuss:** V1–V3 izmēģinātas Codespaces. V3 garderobe apstiprināta un nemainīta V4. V4 ietver 42 personalizētas ainas ar spēlētāja tēlu. Visas 12 Python/Flask automātiskās pārbaudes izturētas, 42 ainu zīmējumi pārbaudīti ar diviem atšķirīgiem tēliem. V4 vēl jāizmēģina Codespaces pārlūkā. Publicēšana Vercel vēl priekšā.
+- [MI sarunas pieraksts: tēla piegulums un vairāki aksesuāri](AI/08_apgerbs_un_aksesuari.md)
+
+**Pašreizējais statuss:** V1–V4 izmēģinātas Codespaces, personalizētās jautājumu ainas V4 apstiprinātas. V5 tēlam uzlabota apģērba un ķermeņa savietojamība, var izvēlēties 0–3 aksesuārus, kas redzami arī jautājumu ainās un rezultātā. Visas 14 Python/Flask pārbaudes izturētas; V5 vēl jāizmēģina Codespaces pārlūkā. Publicēšana Vercel vēl priekšā.
 

@@ -57,3 +57,8 @@
   .garderobas-cilne { font-size:.66rem; }
   .krasu-rezgis { grid-template-columns:repeat(3,minmax(0,1fr)); }
 }
+
+/* V5: aksesuāru izvēle līdz trim vienlaikus. */
+.aksesuari-norade { display:flex; justify-content:space-between; align-items:center; gap:8px; margin:0 0 9px; font-size:.75rem; }
+#aksesuari-skaits { font-weight:bold; white-space:nowrap; color:#684292; }
+.garderobas-kartite:has(input:disabled) { opacity:.58; cursor:not-allowed; }
