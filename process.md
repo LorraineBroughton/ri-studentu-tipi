@@ -101,6 +101,14 @@ Codespaces terminālī izpildīju `git pull`, `python -m pip install -r requirem
 
 [MI sarunas pieraksts par V2.1](AI/04_tels_un_soma.md)
 
+## 5. posms – atbilžu fotoattēlu kartītes (29.12.2026.)
+
+Izmantojot MI attēlu ģenerēšanu, sagatavojām 42 oriģinālus ilustratīvus fotoattēlus, kas attēlo apstiprinātās atbildes un atgādina 2000. gadu digitālās kameras fotogrāfijas. Tie neataino īstus kursabiedrus. Lai nav jāpārvalda 42 atsevišķi faili, attēlus glabājam četros režģos un CSS nosaka, kuru režģa šūnu parādīt katrā kartītē. Saglabājām visus jautājumus un atbildes, kā arī līdzšinējo izkārtojumu. Attēli palīdz orientēties atbildēs, bet neietekmē Python punktu loģiku.
+
+Pārbaudījām, ka foto klase ir katrai no 42 atbildēm, visi četri PNG faili tiek korekti pasniegti ar Flask un iepriekšējās darbības pārbaudes joprojām ir veiksmīgas. Kopā: desmit automātiskās pārbaudes. Pilns vizuālais izmēģinājums datorā un telefonā vēl jāveic Codespaces.
+
+[MI sarunas pieraksts par V2.2](AI/05_fotoatteli.md)
+
 ## Nākamie darbi
 
 - [x] Izvēlēties tēmu un nosaukumu.
@@ -113,6 +121,6 @@ Codespaces terminālī izpildīju `git pull`, `python -m pip install -r requirem
 - [x] Veikt V1 automātiskās pārbaudes.
 - [x] Izmēģināt prototipu Codespaces pārlūkprogrammā un dokumentēt lietotāja pieredzi.
 - [x] Izveidot tēla veidošanas interfeisu, somas sadaļu un gala kartīti.
-- [ ] Vizuāli pārbaudīt V2.1 Codespaces.
-- [ ] Pievienot atbilžu fotoattēlu kartītes.
+- [ ] Vizuāli pārbaudīt V2 Codespaces datorā un telefonā.
+- [x] Pievienot atbilžu fotoattēlu kartītes.
 - [ ] Publicēt gatavo aplikāciju un sagatavoties aizstāvēšanai.

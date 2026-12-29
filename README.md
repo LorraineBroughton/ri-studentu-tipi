@@ -16,7 +16,7 @@ Spēles mērķis ir izklaidējošā veidā parādīt dažādus RI studentu parad
 
 1. **Sāc spēli!** – lietotājs atver sākuma ekrānu.
 2. **Izveido savu tēlu** – izvēlas tēla izskatu, apģērbu un aksesuārus.
-3. **Sakrāmē savu somu** – izvēlas trīs studijām nepieciešamus priekšmetus; varēsim izmantot šīs izvēles arī punktu sistēmā.
+3. **Sakrāmē savu somu** – izvēlas trīs studijām nepieciešamus priekšmetus; katrs priekšmets dod vienu papildpunktu saistītajam tipam.
 4. **Izdzīvo studenta ikdienu** – atbild uz jautājumiem, kuros jāizvēlas, kā rīkoties dažādās situācijās.
 5. **Kāds RI students esi tu?** – saņem savu studenta tipu un personalizētu kartīti ar izveidoto tēlu.
 6. **Spēlē vēlreiz** – iespēja izmēģināt citas izvēles.
@@ -33,7 +33,7 @@ Ja būs iespējams, vēlāk pievienosim sadaļu „Iepazīsti savu kursu”, kur
 - Ideju vulkāns
 - Akadēmijas sociālais tauriņš
 
-Spēlē būs 10 jautājumi. Pilns apstiprinātais saturs un punktu sistēma pieejama [spēles satura dokumentā](speles_saturs.md). Vēlāk plānojam atbilžu kartītes ar fotoattēliem un īsiem parakstiem, iedvesmojoties no 2000. gadu digitālās kameras estētikas.
+Spēlē būs 10 jautājumi. Pilns apstiprinātais saturs un punktu sistēma pieejama [spēles satura dokumentā](speles_saturs.md). Atbilžu kartītēs izmantojam MI ģenerētus fotoattēlus un īsus parakstus, iedvesmojoties no 2000. gadu digitālās kameras estētikas.
 
 ## Tehniskais plāns
 
@@ -41,7 +41,7 @@ Obligātā programmēšanas valoda ir Python. Darbības loģiku (atbilžu punktu
 
 Izvēlētā izstrādes vide ir GitHub Codespaces, aplikācijas ietvars – Flask (Python), interfeisam izmantojam HTML un CSS. Gatavo spēli plānots publicēt Vercel ar publisku saiti, kurai izveidosim QR kodu. Supabase apsvērsim tikai tad, ja būs nepieciešama anonīma kopīgā statistika.
 
-## V1 – kā palaist spēli
+## Kā palaist spēli
 
 GitHub Codespaces terminālī (repozitorija saknes mapē):
 
@@ -67,19 +67,20 @@ python -m unittest -v
 - `templates/spele.html` – spēles interfeiss.
 - `static/stils.css` – izskats un pielāgošanās ekrāna platumam.
 - `requirements.txt` – nepieciešamā Flask bibliotēka.
-- `test_spele.py` – deviņas automātiskās pārbaudes.
+- `test_spele.py` – desmit automātiskās pārbaudes.
 - `tels.py` – avatara izvēļu saraksts un pārbaude.
 - `templates/tels.html` – atkārtoti izmantojamais tēla zīmējums.
 - `static/izvele.js` – tēla priekšskatījums un somas izvēļu skaitītājs pārlūkā.
-- `static/foto.css` – atbilžu fotoattēlu stili.
+- `static/foto.css` – atbilžu fotoattēlu stili (CSS fona pozīcijas).
+- `static/foto/` – četri MI ģenerēti fotoattēlu režģi 42 atbildēm.
 
-V1 spēles sesija ir atsevišķa katram pārlūkam. Publicējot Vercel, jāiestata stabila slepenā vides mainīgā `SECRET_KEY` vērtība; to neglabājam repozitorijā.
+Spēles sesija ir atsevišķa katram pārlūkam. Publicējot Vercel, jāiestata stabila slepenā vides mainīgā `SECRET_KEY` vērtība; to neglabājam repozitorijā.
 
 ## Izstrādes posmi
 
 - V1: vienkāršs tests ar jautājumiem, punktu sistēmu un rezultātu (izstrādāts; automātiskās pārbaudes izturētas).
 - V2.1: tēla izveide, somas izvēles, retro interfeiss un personalizēta rezultāta kartīte (izstrādāts; automātiskās pārbaudes izturētas).
-- V2.2: atbilžu fotoattēlu kartītes un vizuāls uzlabojums (izstrādē).
+- V2.2: 42 atbilžu fotoattēlu kartītes (izstrādāts; automātiskās pārbaudes izturētas).
 - V3: papildu iespējas, piemēram, lejupielādējama kartīte un kopīgā statistika, ja tās būs vajadzīgas un īstenojamas.
 
 Pēc katra posma pārbaudīsim, kas darbojas, un dokumentēsim izmaiņas. Aizstāvēšanā svarīgāka ir izpratne par izstrādes procesu nekā funkciju skaits.
@@ -94,4 +95,6 @@ Pēc katra posma pārbaudīsim, kas darbojas, un dokumentēsim izmaiņas. Aizst�
 
 - [MI sarunas pieraksts: tēla un somas sadaļas izveide](AI/04_tels_un_soma.md)
 
-**Pašreizējais statuss:** V1 prototips veiksmīgi palaists Codespaces. V2.1 pievienots pielāgojams tēls, somas priekšmetu izvēle un personalizēts rezultāts; deviņas automātiskās pārbaudes izturētas. V2.1 vēl jāizmēģina pašai Codespaces, fotoattēlu kartītes un publicēšana vēl izstrādē.
+- [MI sarunas pieraksts: atbilžu fotoattēli](AI/05_fotoatteli.md)
+
+**Pašreizējais statuss:** V1 prototips veiksmīgi palaists Codespaces. V2 papildināts ar tēlu, somas izvēli un personalizētu rezultātu, kā arī 42 atbilžu fotoattēliem; desmit automātiskās pārbaudes izturētas. V2 vēl jāizmēģina pašai Codespaces. Publicēšana Vercel vēl priekšā.

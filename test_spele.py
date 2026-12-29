@@ -1,5 +1,6 @@
 """Punktu loģikas un Flask maršrutu pārbaudes (python -m unittest -v)."""
 from collections import Counter
+from pathlib import Path
 import itertools
 import unittest
 
@@ -106,6 +107,25 @@ class SpelesTests(unittest.TestCase):
         self.assertEqual(sum(a.values()), 23)
         self.assertEqual(a["canva"], b["canva"] + 1)
         self.assertEqual(a["socialais"], b["socialais"])
+
+    def test_atbilzu_foto(self):
+        # Katram no 42 variantiem jābūt foto klasei, visiem četriem režģiem jābūt pieejamiem.
+        css = Path(__file__).with_name("static").joinpath("foto.css").read_text(encoding="utf-8")
+        self.sagatavot_speletaju()
+        skaits = 0
+        for q in JAUTAJUMI:
+            lapa = self.client.get(f"/jautajums/{q['id']}").get_data(as_text=True)
+            for a in q["atbildes"]:
+                klase = f"foto-{q['id']}-{a['id']}"
+                self.assertIn(klase, lapa)
+                self.assertIn(f".{klase} {{ background-position:", css)
+                skaits += 1
+            self.client.post(f"/jautajums/{q['id']}", data={"atbilde": q["atbildes"][0]["id"]})
+        self.assertEqual(skaits, 42)
+        for i in range(1, 5):
+            with self.client.get(f"/static/foto/{i}.png") as file:
+                self.assertEqual(file.status_code, 200)
+                self.assertEqual(file.mimetype, "image/png")
 
     def test_dazadi_speletaji(self):
         otrs = app.test_client()
