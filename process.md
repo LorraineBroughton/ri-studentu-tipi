@@ -160,6 +160,22 @@ Pārzīmējām roku, kāju, apģērba un apavu kontūras ap kopīgu simetrijas a
 
 [MI sarunas pieraksts par V5](AI/08_apgerbs_un_aksesuari.md)
 
+## 9. posms – roku pozas jautājumu ainās (29.12.2026.)
+
+### Studentes atsauksmes
+
+V5 apģērba izskatu apstiprināju. Lasīšanas ainās pamanīju, ka rokas pie galda malas izskatījās atdalītas no pleciem, bet sabiedriskajā transportā tēlam vienlaikus bija nolaistas rokas un atsevišķas plaukstas pie grāmatas.
+
+### V6 uzlabojums
+
+Problēma radās, jo ainas priekšmetu turēšanai tika zīmētas papildu rokas virs sākotnējā tēla. Tēla zīmēšanas funkcijai pievienojām iespēju pēc vajadzības neattēlot vienu vai abas sākotnējās rokas un piedurknes. Ainas zīmēšanas funkcija attēlo pozu ar savienotu plecu, elkoni, plaukstas locītavu un plaukstu; apakšdelma un priekšmeta slāņu secība nodrošina, ka tēls var turēt grāmatu, telefonu, lapu vai strādāt pie datora. Pozas izmanto izvēlētā tēla ādas toni un apģērbu. Garderobes un rezultāta tēla sākotnējais zīmējums, foni, saturs un Python punktu loģika nav mainīti.
+
+### Pārbaudes
+
+Visas 14 Python/Flask pārbaudes veiksmīgas. JavaScript sintakse pārbaudīta, 42 ainas atveidotas ar diviem atšķirīgiem tēliem, salīdzināts garderobes tēla zīmējums pirms un pēc uzlabojuma (nemainīgs). Vizuāli pārbaudīti lasīšanas un vairāku citu pozu paraugi. Pilna V6 pārbaude Codespaces datorā un telefonā vēl jāveic.
+
+[MI sarunas pieraksts par V6](AI/09_roku_pozas.md)
+
 ## Nākamie darbi
 
 - [x] Izvēlēties tēmu un nosaukumu.
@@ -178,7 +194,9 @@ Pārzīmējām roku, kāju, apģērba un apavu kontūras ap kopīgu simetrijas a
 - [x] Iesaistīt spēlētāja izveidoto tēlu visās 42 jautājumu ainās.
 - [x] Izmēģināt V4 personalizētās jautājumu ilustrācijas un novērtēt tēla piegulumu.
 - [x] Pielāgot apģērbu tēlam un ieviest vairāku aksesuāru izvēli.
-- [ ] Vizuāli pārbaudīt V5 Codespaces datorā un telefonā.
+- [x] Izmēģināt V5 un apstiprināt apģērba piegulumu.
+- [x] Izlabot roku pozas personalizētajās jautājumu ainās.
+- [ ] Vizuāli pārbaudīt V6 Codespaces datorā un telefonā.
 - [x] Pievienot atbilžu fotoattēlu kartītes.
 - [ ] Publicēt gatavo aplikāciju un sagatavoties aizstāvēšanai.
 

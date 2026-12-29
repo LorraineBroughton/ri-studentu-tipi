@@ -9,7 +9,7 @@
   };
   // Sesijā aksesuāri ir saraksts, priekšskatījumā — komatatdalītas vērtības.
   const piederumi = t => (Array.isArray(t.aksesuars) ? t.aksesuars : String(t.aksesuars || "").split(",")).filter(x => x && x !== "nav");
-  function makslinieks(ctx, t) {
+  function makslinieks(ctx, t, poza = {}) {
     const a=adas[t.ada]||adas.gaisa, h=mati[t.mati]||mati.gaisi;
     const z=t.dzimums==="zens", l=z?2.2:1.75, ink="#4a3749";
     const ir = piederums => piederumi(t).includes(piederums);
@@ -55,7 +55,10 @@
       p(arm,grad(62,140,96,257,tint(a,7),tint(a,-14)));
       p(z?"M58 249 L63 244 M62 253 L67 249":"M65 248 L70 243 M68 251 L73 247",null,tint(a,-36),1);
     };
-    drawArm();spiegel(drawArm);
+    // Darbību ainās sākotnējo roku izlaid, ja to aizstās ar konkrētu pozu.
+    // Garderobes un rezultāta zīmējums bez pozas parametra nemainās.
+    if(!poza.bezKreisas)drawArm();
+    if(!poza.bezLabas)spiegel(drawArm);
     // Kājas bez apģērba vajadzīgas tikai kleitai. Biksēm redzamas vienīgi potītes.
     if(t.apgerbs==="kleita"){
       const leg=()=>p("M94 225 Q91 267 92 306 L88 390 Q87 398 96 400 L106 397 L114 315 L120 246 Z",skin);
@@ -96,7 +99,7 @@
         p(d,grad(62,142,97,240,tint(top,17),tint(top,-12)));
         p(z?"M57 235 Q67 240 77 239":"M63 232 Q71 239 80 237",null,tint(top,-27),1.3);
       };
-      if(garas){piedurkne();spiegel(piedurkne)}
+      if(garas){if(!poza.bezKreisas)piedurkne();if(!poza.bezLabas)spiegel(piedurkne)}
       const shoulders=z
         ?"M82 134 Q96 127 107 126 Q120 142 133 126 Q144 127 158 134 Q165 138 171 150 L165 170 Q154 174 145 167 L145 191 L149 223 Q120 227 91 223 L95 191 L95 167 Q86 174 75 170 L69 150 Q75 138 82 134 Z"
         :"M91 132 Q101 127 107 126 Q120 142 133 126 Q139 127 149 132 Q159 136 165 150 L160 169 Q151 172 144 166 L139 191 Q141 207 147 222 Q120 227 93 222 Q99 207 101 191 L96 166 Q89 172 80 169 L75 150 Q81 136 91 132 Z";
@@ -198,12 +201,12 @@
     }
   }
   const laukumi={frizura:[67,14,106,141],apgerbs:[65,120,110,165],apavi:[60,367,120,59],aksesuars:[65,30,145,250]};
-  window.zimetTelu=(canvas, tels, dalja)=>{
+  window.zimetTelu=(canvas, tels, dalja, poza)=>{
     const ctx=canvas.getContext("2d");ctx.clearRect(0,0,canvas.width,canvas.height);
     const piederumuLaukumi = {nav:[79,28,82,100],brilles:[80,59,80,40],austinas:[75,18,90,90],soma:[146,202,67,86],kamera:[93,163,53,49],auskari:[79,58,83,49]};
     const rect=(dalja==="aksesuars" ? piederumuLaukumi[piederumi(tels)[0] || "nav"] : laukumi[dalja])||[0,0,240,434];
     const scale=Math.min(canvas.width/rect[2],canvas.height/rect[3]);
     ctx.save();ctx.translate((canvas.width-rect[2]*scale)/2,(canvas.height-rect[3]*scale)/2);ctx.scale(scale,scale);ctx.translate(-rect[0],-rect[1]);
-    makslinieks(ctx,tels);ctx.restore();
+    makslinieks(ctx,tels,poza);ctx.restore();
   };
 })();
