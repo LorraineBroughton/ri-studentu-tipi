@@ -1,0 +1,61 @@
+/* V1: vienkāršs, mobils interfeiss ar retro datorspēļu noskaņu. */
+:root {
+  color-scheme: light;
+  --teksts: #37254b;
+  --violets: #7953a5;
+  --tumss: #553476;
+  --gaisais: #f9f1fb;
+  --mala: #684992;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: clamp(12px, 4vw, 40px);
+  color: var(--teksts);
+  font-family: Verdana, Geneva, sans-serif;
+  background: #e8def5;
+  background-image: linear-gradient(90deg, #f8f2fd88 1px, transparent 1px),
+                    linear-gradient(#f8f2fd88 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.logs { width: min(100%, 760px); background: var(--gaisais); border: 2px solid var(--mala);
+  border-radius: 12px; box-shadow: 6px 6px 0 #ad94cc; overflow: hidden; }
+.virsrakstjosla { display:flex; justify-content:space-between; gap:12px; align-items:center;
+  padding: 11px 18px; color: white; font-size: .88rem; font-weight: bold; background: var(--tumss); }
+.saturs { padding: clamp(22px, 4vw, 42px); }
+h1 { margin: 0 0 18px; line-height: 1.18; letter-spacing: -.03em; font-size: clamp(1.75rem, 5vw, 2.8rem); }
+p { line-height: 1.6; margin: 0 0 20px; }
+.sakums, .rezultats { text-align: center; }
+.rotajums { color: var(--violets); font-size: 2rem; margin-bottom: 14px; letter-spacing: .2em; }
+.mazs, .rezultata-etikete { color: #695279; font-size: .85rem; margin-top: 16px; }
+.solis { display:grid; gap: 8px; margin-bottom: 26px; font-size: .8rem; font-weight: bold; }
+progress { width: 100%; height: 12px; accent-color: var(--violets); }
+.jautajums { font-size: clamp(1.35rem, 4vw, 2rem); }
+fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.atbilzu-rezgis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.atbildes-kartite { display:flex; align-items:center; gap: 10px; min-height: 76px;
+  padding: 16px; background: white; border: 2px solid #c9b5df; border-radius: 8px; cursor: pointer;
+  font-size: .92rem; line-height: 1.45; }
+.atbildes-kartite:hover, .atbildes-kartite:has(input:checked) { background: #e7d8f8; border-color: var(--violets); }
+input[type=radio] { accent-color: var(--violets); flex: 0 0 auto; width: 18px; height: 18px; }
+.poga { display: inline-flex; align-items: center; justify-content:center; cursor:pointer; padding: 12px 20px;
+  border: 2px solid var(--mala); border-radius: 7px; font: bold .92rem Verdana, sans-serif; text-decoration:none; }
+.galvena { color: white; background: var(--tumss); box-shadow: 3px 3px 0 #ad94cc; }
+.galvena:hover { background: #69478e; }
+.otra { color: var(--tumss); background: white; }
+.navigacija { display: flex; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-top:24px; }
+.poga:focus-visible, .atbildes-kartite:focus-within, summary:focus-visible {
+  outline: 3px solid #ad6bc7; outline-offset: 3px; }
+.fraze { background: #eadff6; border: 1px dashed var(--violets); border-radius: 8px;
+  padding: 16px; font-weight: bold; margin: 22px 0; }
+details { text-align:left; background:#fff; border: 1px solid #d5c3e4; border-radius: 8px; padding: 14px; margin: 18px 0; }
+summary { cursor:pointer; }
+.punkti { list-style:none; padding:0; margin:12px 0 0; }
+.punkti li { display:flex; justify-content:space-between; gap:12px; padding:6px; border-bottom:1px solid #ede4f4; font-size:.85rem; }
+.kluda { color: #991b1b; font-weight: bold; }
+.tikai-lasitajam { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+@media (max-width: 480px) { .atbilzu-rezgis { grid-template-columns: 1fr; } .atbildes-kartite { min-height: 58px; padding:12px; } }

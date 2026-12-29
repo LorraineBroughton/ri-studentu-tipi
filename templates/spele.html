@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="lv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kāds RI studentu tips esi tu?</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='stils.css') }}">
+</head>
+<body>
+  <main class="logs">
+    <header class="virsrakstjosla">
+      <span>Kāds RI studentu tips esi tu?</span>
+      <span aria-hidden="true">✦</span>
+    </header>
+    <div class="saturs">
+      {% if skats == 'sakums' %}
+        <section class="sakums">
+          <div class="rotajums" aria-hidden="true">✧ ★ ✧</div>
+          <h1>Kāds RI studentu tips esi tu?</h1>
+          <p>10 jautājumi par dzīvi akadēmijā. Atklāj savu studenta tipu!</p>
+          <form method="post" action="{{ url_for('sakt') }}">
+            <button type="submit" class="poga galvena">Sāc spēli!</button>
+          </form>
+          <p class="mazs">Humoristisks personības tests.</p>
+        </section>
+
+      {% elif skats == 'jautajums' %}
+        <div class="solis">
+          <span>{{ numurs }}. jautājums no {{ kopskaits }}</span>
+          <progress value="{{ numurs }}" max="{{ kopskaits }}" aria-label="Spēles progress"></progress>
+        </div>
+        <h1 class="jautajums">{{ jautajums.jautajums }}</h1>
+        {% if kluda %}<p class="kluda" role="alert">{{ kluda }}</p>{% endif %}
+        <form method="post" class="atbildes-forma">
+          <fieldset>
+            <legend class="tikai-lasitajam">Izvēlies vienu atbildi</legend>
+            <div class="atbilzu-rezgis">
+              {% for atbilde in jautajums.atbildes %}
+                <label class="atbildes-kartite">
+                  <input type="radio" name="atbilde" value="{{ atbilde.id }}" required
+                         {% if izvele == atbilde.id %}checked{% endif %}>
+                  <span>{{ atbilde.iss }}</span>
+                </label>
+              {% endfor %}
+            </div>
+          </fieldset>
+          <div class="navigacija">
+            {% if numurs > 1 %}
+              <a class="poga otra" href="{{ url_for('jautajums', numurs=numurs-1) }}">← Atpakaļ</a>
+            {% else %}
+              <a class="poga otra" href="{{ url_for('sakums') }}">← Sākums</a>
+            {% endif %}
+            <button class="poga galvena" type="submit">{{ 'Uzzināt rezultātu' if numurs == kopskaits else 'Tālāk →' }}</button>
+          </div>
+        </form>
+
+      {% elif skats == 'izskirts' %}
+        <h1 class="jautajums">Divi vai vairāki tipi tev ir vienlīdz tuvi!</h1>
+        <p>Kura frāze visvairāk atgādina tevi?</p>
+        <form method="post">
+          <fieldset>
+            <legend class="tikai-lasitajam">Izšķirošā atbilde</legend>
+            <div class="atbilzu-rezgis">
+              {% for variants in varianti %}
+                <label class="atbildes-kartite">
+                  <input type="radio" name="tips" value="{{ variants.id }}" required>
+                  <span>„{{ variants.fraze }}”</span>
+                </label>
+              {% endfor %}
+            </div>
+          </fieldset>
+          <div class="navigacija">
+            <a class="poga otra" href="{{ url_for('jautajums', numurs=10) }}">← Atpakaļ</a>
+            <button type="submit" class="poga galvena">Uzzināt rezultātu</button>
+          </div>
+        </form>
+
+      {% elif skats == 'rezultats' %}
+        <section class="rezultats">
+          <div class="rotajums" aria-hidden="true">✧ ★ ✧</div>
+          <p class="rezultata-etikete">Tavs RI studentu tips ir...</p>
+          <h1>{{ tips.nosaukums }}</h1>
+          <p>{{ tips.apraksts }}</p>
+          <div class="fraze">„{{ tips.fraze }}”</div>
+          <p><strong>Superspēja:</strong> {{ tips.speja }}</p>
+          <details>
+            <summary>Apskatīt iegūtos punktus</summary>
+            <ul class="punkti">
+              {% for identifikators, skaits in punkti.items() %}
+                <li><span>{{ visi_tipi[identifikators].nosaukums }}</span><strong>{{ skaits }}</strong></li>
+              {% endfor %}
+            </ul>
+          </details>
+          <form method="post" action="{{ url_for('sakt') }}">
+            <button type="submit" class="poga galvena">Spēlē vēlreiz</button>
+          </form>
+        </section>
+      {% endif %}
+    </div>
+  </main>
+</body>
+</html>

@@ -39,11 +39,41 @@ Spēlē būs 10 jautājumi. Pilns apstiprinātais saturs un punktu sistēma piee
 
 Obligātā programmēšanas valoda ir Python. Darbības loģiku (atbilžu punktu piešķiršanu, rezultātu aprēķinu) nodalīsim no lietotāja interfeisa.
 
-Sākotnēji apsveram Flask (Python) kopā ar HTML un CSS interfeisam, GitHub Codespaces izstrādei un Vercel publicēšanai. Supabase apsvērsim tikai tad, ja būs vajadzīga rezultātu glabāšana datubāzē. Galīgo tehnisko risinājumu izvēlēsimies un pārbaudīsim pirms programmēšanas.
+Izvēlētā izstrādes vide ir GitHub Codespaces, aplikācijas ietvars – Flask (Python), interfeisam izmantojam HTML un CSS. Gatavo spēli plānots publicēt Vercel ar publisku saiti, kurai izveidosim QR kodu. Supabase apsvērsim tikai tad, ja būs nepieciešama anonīma kopīgā statistika.
+
+## V1 – kā palaist spēli
+
+GitHub Codespaces terminālī (repozitorija saknes mapē):
+
+```bash
+git pull
+python -m pip install -r requirements.txt
+python app.py
+```
+
+Aplikācija darbojas 8000. portā. Codespaces sadaļā **Ports** pie 8000. porta izvēlies **Open in Browser**. Lai apturētu aplikāciju, terminālī nospied Ctrl+C.
+
+Pārbaudes vari palaist ar:
+
+```bash
+python -m unittest -v
+```
+
+### Koda struktūra
+
+- `app.py` – Flask maršruti, formas un spēlētāja atbilžu saglabāšana sesijā.
+- `logika.py` – punktu aprēķins un uzvarētāja/-u noteikšana.
+- `speles_dati.json` – septiņi tipi, jautājumi, pilnās un īsās atbildes un saistītie tipi.
+- `templates/spele.html` – spēles interfeiss.
+- `static/stils.css` – izskats un pielāgošanās ekrāna platumam.
+- `requirements.txt` – nepieciešamā Flask bibliotēka.
+- `test_spele.py` – septiņas automātiskās pārbaudes.
+
+V1 spēles sesija ir atsevišķa katram pārlūkam. Publicējot Vercel, jāiestata stabila slepenā vides mainīgā `SECRET_KEY` vērtība; to neglabājam repozitorijā.
 
 ## Izstrādes posmi
 
-- V1: vienkāršs tests ar jautājumiem, punktu sistēmu un rezultātu.
+- V1: vienkāršs tests ar jautājumiem, punktu sistēmu un rezultātu (izstrādāts; automātiskās pārbaudes izturētas).
 - V2: tēla izveide, somas izvēles, retro interfeiss, atbilžu fotoattēlu kartītes un personalizēta rezultāta kartīte.
 - V3: papildu iespējas, piemēram, lejupielādējama kartīte un kopīgā statistika, ja tās būs vajadzīgas un īstenojamas.
 
@@ -55,5 +85,6 @@ Pēc katra posma pārbaudīsim, kas darbojas, un dokumentēsim izmaiņas. Aizst�
 - [MI sarunas pieraksts: idejas attīstība](AI/01_idejas_attistiba.md)
 - [Spēles saturs un punktu sistēma](speles_saturs.md)
 - [MI sarunas pieraksts: spēles satura izstrāde](AI/02_speles_satura_izstrade.md)
+- [MI sarunas pieraksts: pirmā Python prototipa izveide](AI/03_pirma_versija.md)
 
-**Pašreizējais statuss:** izvēlēta tēma, izveidots repozitorijs un apstiprināti septiņi tipi un 10 jautājumi. Spēles kods vēl nav izstrādāts.
+**Pašreizējais statuss:** V1 Python prototips izstrādāts un izturējis septiņas automātiskās pārbaudes. Vizuālā pārbaude Codespaces pārlūkprogrammā un publicēšana vēl jāveic. Avataru un fotoattēlu kartītes pievienosim V2.

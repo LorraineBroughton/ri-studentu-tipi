@@ -60,6 +60,28 @@ Apstiprināti septiņi studentu tipi un 10 jautājumi ar 42 atbilžu variantiem.
 - [Apstiprinātais spēles saturs](speles_saturs.md)
 - [MI sarunas pieraksts par spēles satura izstrādi](AI/02_speles_satura_izstrade.md)
 
+## 3. posms – izstrādes vides izvēle un V1 prototips (29.12.2026.)
+
+### Tehniskais risinājums
+
+Izvēlējāmies GitHub Codespaces, Flask (Python) un HTML/CSS. Aplikāciju plānots publicēt Vercel; pēc publicēšanas izveidosim QR kodu, ko kursabiedri varēs noskenēt prezentācijas laikā. Datubāze pirmajai versijai nav nepieciešama. Es izveidoju Codespaces un atvēru projekta failus un termināli.
+
+### V1 izveide
+
+MI izveidoja Python lietotni, kurā iespējams sākt spēli, secīgi atbildēt uz visiem 10 jautājumiem, atgriezties un mainīt atbildes, saņemt vienu no septiņiem studentu tipiem vai atbildēt uz papildu jautājumu vienāda rezultāta gadījumā. Punktu skaitīšana notiek atsevišķā Python failā, bet HTML un CSS atbild par vizuālo interfeisu. Katram spēlētājam ir atsevišķa Flask sesija.
+
+No apstiprinātās spēles satura dokumentācijas izveidojām JSON datu failu. Katras atbildes pilnais un īsais variants ir saglabāts, bet V1 interfeisā izmantojam īso variantu.
+
+### Pārbaudes
+
+MI palaida `python -m unittest -v` izolētā izstrādes vidē; visas 7 pārbaudes bija veiksmīgas. Tika pārbaudīts jautājumu skaits un atbilžu līdzsvars (katram tipam 6 atbildes), iespēja sasniegt visus 7 tipus, pilna spēles gaita, nederīgas atbildes un jautājumu izlaišana, iepriekšējās atbildes maiņa, vienāda rezultāta risināšana un atsevišķu spēlētāju sesijas. Vizuāla automatizētā pārlūka pārbaude neizdevās, jo testēšanas vidē nebija pilnībā uzstādīts Chromium. Tas nav konstatēts lietotnes darbības defekts, bet interfeiss vēl jāpārbauda Codespaces pārlūkprogrammā.
+
+### Rezultāts
+
+V1 kods sagatavots un automātiski pārbaudīts. Nākamais solis ir palaist lietotni Codespaces, pašai izspēlēt spēli un novērtēt rezultātu. Tēla izveide, somas sadaļa, fotoattēli un personalizēta vizuālā kartīte pagaidām nav realizēti. Publiska Vercel mājaslapa vēl nav izveidota.
+
+[MI sarunas pieraksts: pirmā prototipa izveide](AI/03_pirma_versija.md)
+
 ## Nākamie darbi
 
 - [x] Izvēlēties tēmu un nosaukumu.
@@ -67,8 +89,9 @@ Apstiprināti septiņi studentu tipi un 10 jautājumi ar 42 atbilžu variantiem.
 - [x] Dokumentēt idejas attīstību.
 - [x] Izveidot spēles jautājumus un atbilžu variantus.
 - [x] Precizēt studentu tipus un punktu piešķiršanas principu.
-- [ ] Izvēlēties un sagatavot programmēšanas vidi.
-- [ ] Izstrādāt pirmo Python prototipu.
-- [ ] Testēt prototipu un dokumentēt kļūdas.
+- [x] Izvēlēties un sagatavot programmēšanas vidi.
+- [x] Izstrādāt pirmo Python prototipu.
+- [x] Veikt V1 automātiskās pārbaudes.
+- [ ] Izmēģināt prototipu Codespaces pārlūkprogrammā un dokumentēt lietotāja pieredzi.
 - [ ] Izveidot tēla veidošanas interfeisu, atbilžu fotoattēlu kartītes un gala kartīti.
 - [ ] Publicēt gatavo aplikāciju un sagatavoties aizstāvēšanai.

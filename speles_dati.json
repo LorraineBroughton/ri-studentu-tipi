@@ -1,0 +1,374 @@
+{
+  "tipi": [
+    {
+      "id": "canva",
+      "nosaukums": "Canva perfekcionists",
+      "apraksts": "Tu atver Canva, lai uztaisītu vienu prezentācijas slaidu, bet pēc stundas joprojām izvēlies fontu. Grupas biedri jau grib iesniegt darbu, taču tu pamani, ka viens teksta lodziņš ir par diviem pikseļiem nobīdīts.",
+      "fraze": "Paga, es vēl tikai nedaudz pielabošu dizainu.",
+      "speja": "Izglābt jebkuru prezentāciju.",
+      "prieksmets": "Portatīvais dators"
+    },
+    {
+      "id": "pasakumi",
+      "nosaukums": "Pasākumu dvēsele",
+      "apraksts": "Tu nevari vienkārši aiziet uz koncertu un baudīt mūziku. Pusi vakara domā par to, kā organizēta cilvēku plūsma un cik sponsoru bija nepieciešams, lai šis pasākums vispār notiktu. Iespējams, jau plāno savu festivālu.",
+      "fraze": "Klau, mēs taču paši kaut ko tādu varētu uztaisīt!",
+      "speja": "Noorganizēt pasākumu arī tad, ja budžetā ir 5 eiro.",
+      "prieksmets": "Plānotājs"
+    },
+    {
+      "id": "kultura",
+      "nosaukums": "Kultūras gardēdis",
+      "apraksts": "Tev vienmēr ir padomā kāda izstāde, kuru vajadzētu apmeklēt. Tu vari piecpadsmit minūtes stāvēt pie šķietami tukšas gleznas un pēc tam pārliecināt draugus, ka tā patiesībā ir ģeniāla.",
+      "fraze": "Tur jau tā ideja ir daudz dziļāka.",
+      "speja": "Saskatīt mākslu tur, kur citi to nemaz nepamana.",
+      "prieksmets": "Filmu kamera"
+    },
+    {
+      "id": "termini",
+      "nosaukums": "Plkst. 23.59 leģenda",
+      "apraksts": "Ir plkst. 23.17, uz galda stāv enerģijas dzēriena bundža, un tikko ir izveidots jauns Word dokuments. Lai gan uzdevums bija zināms jau trīs nedēļas, tu joprojām esi pārliecināts, ka visu paspēsi.",
+      "fraze": "Cikos tieši jānodod?",
+      "speja": "Izdarīt vienā vakarā to, kam pasniedzējs atvēlējis veselu mēnesi.",
+      "prieksmets": "Enerģijas dzēriens"
+    },
+    {
+      "id": "piga",
+      "nosaukums": "Pigas karalis",
+      "apraksts": "Tev nav nepieciešams gaidīt piektdienu, lai izdomātu vakara plānus. Kad kursabiedri saka, ka pēc lekcijām dosies mājās, tu jau mēģini viņus pierunāt aiziet uz Pigu. Par rītdienas lekcijām domāsi rīt.",
+      "fraze": "Nu davai, tikai uz brītiņu!",
+      "speja": "Pārvērst parastu otrdienu par piektdienu.",
+      "prieksmets": "Saulesbrilles"
+    },
+    {
+      "id": "idejas",
+      "nosaukums": "Ideju vulkāns",
+      "apraksts": "Tev ir tik daudz ideju, ka vienam studiju kursam ar tām nepietiktu. Kad grupa beidzot vienojas par projekta tēmu, tu sāc teikumu ar vārdu „bet”. Pārējie jau zina, kas sekos.",
+      "fraze": "Paga, man tikko ienāca prātā vēl viena ideja!",
+      "speja": "No parastas sarunas izdomāt jaunu radošo projektu.",
+      "prieksmets": "Ideju klade"
+    },
+    {
+      "id": "socialais",
+      "nosaukums": "Akadēmijas sociālais tauriņš",
+      "apraksts": "Piecu minūšu starpbrīdis tev nav pietiekams, jo pa ceļam uz nākamo lekciju jāsasveicinās ar pusi akadēmijas. Ja nepieciešams atrast aktieri, fotogrāfu vai kādu, kuram ir pieejama filmēšanas lokācija, tu noteikti kādu pazīsti.",
+      "fraze": "Ā, jā! Es viņu pazīstu!",
+      "speja": "Atrast nepieciešamo kontaktu ātrāk nekā Google.",
+      "prieksmets": "Telefons"
+    }
+  ],
+  "jautajumi": [
+    {
+      "id": 1,
+      "jautajums": "Ir plkst. 8.45, un pēc 15 minūtēm sākas lekcija. Ko tu dari?",
+      "atbildes": [
+        {
+          "id": 1,
+          "teksts": "Vēl pēdējo reizi pielaboju šodienas prezentāciju.",
+          "iss": "Vēl pielaboju šodienas prezentāciju.",
+          "tips": "canva"
+        },
+        {
+          "id": 2,
+          "teksts": "Vēl esmu gultā.",
+          "iss": "Vēl esmu gultā.",
+          "tips": "termini"
+        },
+        {
+          "id": 3,
+          "teksts": "Mēģinu atcerēties, kāpēc vakar tik ilgi paliku Pigā.",
+          "iss": "Atceros vakardienu Pigā.",
+          "tips": "piga"
+        },
+        {
+          "id": 4,
+          "teksts": "Jau stāvu akadēmijas gaitenī un runājos ar kursabiedriem.",
+          "iss": "Runājos ar kursabiedriem gaitenī.",
+          "tips": "socialais"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "jautajums": "Pasniedzējs paziņo par jaunu grupu darbu. Ko tu uzņemies?",
+      "atbildes": [
+        {
+          "id": 1,
+          "teksts": "Piedāvāju veidot prezentāciju.",
+          "iss": "Veidoju prezentāciju.",
+          "tips": "canva"
+        },
+        {
+          "id": 2,
+          "teksts": "Sadalu pienākumus un izveidoju darba plānu.",
+          "iss": "Sadalu pienākumus un plānoju darbu.",
+          "tips": "pasakumi"
+        },
+        {
+          "id": 3,
+          "teksts": "Sāku ģenerēt projekta idejas.",
+          "iss": "Ģenerēju projekta idejas.",
+          "tips": "idejas"
+        },
+        {
+          "id": 4,
+          "teksts": "Mēģinu atrast cilvēkus, ar kuriem gribētu kopā strādāt.",
+          "iss": "Meklēju grupas biedrus.",
+          "tips": "socialais"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "jautajums": "Pēkšņi tiek atcelta lekcija. Ko tu dari?",
+      "atbildes": [
+        {
+          "id": 1,
+          "teksts": "Aizeju apskatīt kādu izstādi.",
+          "iss": "Aizeju uz izstādi.",
+          "tips": "kultura"
+        },
+        {
+          "id": 2,
+          "teksts": "Beidzot varu pabeigt darbu, kas bija jānodod vakar.",
+          "iss": "Pabeidzu vakardienas darbu.",
+          "tips": "termini"
+        },
+        {
+          "id": 3,
+          "teksts": "Paņemu kladi un pierakstu visas idejas, kas man pēdējā laikā ienākušas prātā.",
+          "iss": "Pierakstu kladē jaunās idejas.",
+          "tips": "idejas"
+        },
+        {
+          "id": 4,
+          "teksts": "Meklēju, kur palikuši pārējie kursabiedri.",
+          "iss": "Meklēju pārējos kursabiedrus.",
+          "tips": "socialais"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "jautajums": "Rīt ir pasaules literatūras seminārs. Kā gatavojies?",
+      "atbildes": [
+        {
+          "id": 1,
+          "teksts": "Atrodu interesantus citātus un mēģinu izprast to nozīmi.",
+          "iss": "Meklēju citātus un to nozīmi.",
+          "tips": "kultura"
+        },
+        {
+          "id": 2,
+          "teksts": "Izlasīšu rīt no rīta, braucot uz akadēmiju.",
+          "iss": "Lasīšu rīt, braucot uz akadēmiju.",
+          "tips": "termini"
+        },
+        {
+          "id": 3,
+          "teksts": "Izveidoju skaistu un pārskatāmu konspektu.",
+          "iss": "Veidoju skaistu konspektu.",
+          "tips": "canva"
+        },
+        {
+          "id": 4,
+          "teksts": "Izdomāju pēc iespējas neparastāku semināra jautājumu.",
+          "iss": "Izdomāju neparastu semināra jautājumu.",
+          "tips": "idejas"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "jautajums": "Kopā ar filmu skolas studentiem jāveido reklāma. Ar ko sāc?",
+      "atbildes": [
+        {
+          "id": 1,
+          "teksts": "Izveidoju noskaņu kolāžu.",
+          "iss": "Veidoju noskaņu kolāžu.",
+          "tips": "canva"
+        },
+        {
+          "id": 2,
+          "teksts": "Man jau ir ideja reklāmas sižetam!",
+          "iss": "Izdomāju reklāmas sižetu.",
+          "tips": "idejas"
+        },
+        {
+          "id": 3,
+          "teksts": "Sāku meklēt filmēšanas lokācijas un organizēt filmēšanu.",
+          "iss": "Meklēju lokācijas un organizēju filmēšanu.",
+          "tips": "pasakumi"
+        },
+        {
+          "id": 4,
+          "teksts": "Es pazīstu kādu, kurš varētu mums palīdzēt!",
+          "iss": "Pazīstu kādu, kurš var palīdzēt!",
+          "tips": "socialais"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "jautajums": "Kas visbiežāk novērš tavu uzmanību lekcijas laikā?",
+      "atbildes": [
+        {
+          "id": 1,
+          "teksts": "Prātā ienāk jauna projekta ideja.",
+          "iss": "Prātā ienāk jauna projekta ideja.",
+          "tips": "idejas"
+        },
+        {
+          "id": 2,
+          "teksts": "Sāku plānot vakaru kopā ar draugiem.",
+          "iss": "Plānoju vakaru ar draugiem.",
+          "tips": "piga"
+        },
+        {
+          "id": 3,
+          "teksts": "Domāju, kā labāk noformēt pasniedzēja prezentāciju.",
+          "iss": "Pārdomāju pasniedzēja prezentācijas dizainu.",
+          "tips": "canva"
+        },
+        {
+          "id": 4,
+          "teksts": "Atceros par visiem darbiem, kuri vēl jānodod, un sāku tos pildīt turpat lekcijas laikā.",
+          "iss": "Atceros nepabeigtos darbus un sāku tos pildīt lekcijā.",
+          "tips": "termini"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "jautajums": "Ir ceturtdienas vakars, bet rīt no rīta ir lekcija. Kādi plāni?",
+      "atbildes": [
+        {
+          "id": 1,
+          "teksts": "Šovakar uz Pigu, par rītdienu domāšu rīt.",
+          "iss": "Šovakar uz Pigu, par rītdienu domāšu rīt.",
+          "tips": "piga"
+        },
+        {
+          "id": 2,
+          "teksts": "Aizeju uz kādu izrādi vai kino seansu.",
+          "iss": "Eju uz izrādi vai kino.",
+          "tips": "kultura"
+        },
+        {
+          "id": 3,
+          "teksts": "Eju palīdzēt kādā pasākumā, jo man patīk redzēt, kas notiek aizkulisēs.",
+          "iss": "Eju palīdzēt pasākuma aizkulisēs.",
+          "tips": "pasakumi"
+        },
+        {
+          "id": 4,
+          "teksts": "Noskaidroju, ko šovakar dara pārējie kursabiedri.",
+          "iss": "Noskaidroju kursabiedru vakara plānus.",
+          "tips": "socialais"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "jautajums": "Tu apmeklē kultūras pasākumu. Kam pievērs vislielāko uzmanību?",
+      "atbildes": [
+        {
+          "id": 1,
+          "teksts": "Pasākuma plakātiem un vizuālajai identitātei.",
+          "iss": "Plakātiem un vizuālajai identitātei.",
+          "tips": "canva"
+        },
+        {
+          "id": 2,
+          "teksts": "Tam, kā pasākums ir noorganizēts.",
+          "iss": "Pasākuma organizēšanai.",
+          "tips": "pasakumi"
+        },
+        {
+          "id": 3,
+          "teksts": "Pasākuma konceptam un mākslinieciskajam saturam.",
+          "iss": "Konceptam un mākslinieciskajam saturam.",
+          "tips": "kultura"
+        },
+        {
+          "id": 4,
+          "teksts": "Tam, kur visi dosies pēc pasākuma.",
+          "iss": "Tam, kur visi dosies pēc pasākuma.",
+          "tips": "piga"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "jautajums": "Ir plkst. 23.30, un līdz pusnaktij jānodod grupu darbs. Ko tu dari?",
+      "atbildes": [
+        {
+          "id": 1,
+          "teksts": "Pārbaudu, vai visi ir izpildījuši savas daļas.",
+          "iss": "Pārbaudu, vai visi izpildījuši savas daļas.",
+          "tips": "pasakumi"
+        },
+        {
+          "id": 2,
+          "teksts": "Vēl meklēju kādu labu citātu, ar ko papildināt darbu.",
+          "iss": "Meklēju vēl kādu labu citātu.",
+          "tips": "kultura"
+        },
+        {
+          "id": 3,
+          "teksts": "Atveru jaunu enerģijas dzērienu un beidzot sāku rakstīt.",
+          "iss": "Atveru enerģijas dzērienu un sāku rakstīt.",
+          "tips": "termini"
+        },
+        {
+          "id": 4,
+          "teksts": "Esmu jau ārpus mājām, mēģinu darbu iesniegt telefonā.",
+          "iss": "Iesniedzu darbu telefonā, esot ārpus mājām.",
+          "tips": "piga"
+        },
+        {
+          "id": 5,
+          "teksts": "Man pēkšņi rodas ideja, kā visu darbu varētu uztaisīt vēl labāk.",
+          "iss": "Izdomāju, kā visu darbu vēl uzlabot.",
+          "tips": "idejas"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "jautajums": "Ir pagājuši pieci gadi kopš akadēmijas absolvēšanas. Kur sevi redzi?",
+      "atbildes": [
+        {
+          "id": 1,
+          "teksts": "Organizēju savu festivālu.",
+          "iss": "Organizēju savu festivālu.",
+          "tips": "pasakumi"
+        },
+        {
+          "id": 2,
+          "teksts": "Strādāju muzejā vai kūrēju izstādes.",
+          "iss": "Strādāju muzejā vai kūrēju izstādes.",
+          "tips": "kultura"
+        },
+        {
+          "id": 3,
+          "teksts": "Joprojām visu izdaru pēdējā brīdī, tikai tagad man par to maksā.",
+          "iss": "Visu izdaru pēdējā brīdī, tikai tagad par samaksu.",
+          "tips": "termini"
+        },
+        {
+          "id": 4,
+          "teksts": "Man pieder pašam sava izklaides vieta, kur vakaros pulcējas visi draugi.",
+          "iss": "Man pieder sava vakara izklaides vieta.",
+          "tips": "piga"
+        },
+        {
+          "id": 5,
+          "teksts": "Pazīstu tik daudz cilvēku kultūras nozarē, ka man vairs pat nav nepieciešams CV.",
+          "iss": "Pazīstu tik daudz cilvēku nozarē, ka CV vairs nevajag.",
+          "tips": "socialais"
+        }
+      ]
+    }
+  ]
+}
