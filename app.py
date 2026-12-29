@@ -104,6 +104,7 @@ def jautajums(numurs):
         izvele = request.form.get("atbilde", type=int)
         if izvele not in [a["id"] for a in dati["atbildes"]]:
             return render_template("spele.html", skats="jautajums", jautajums=dati,
+                           tels={**NOKLUSEJUMS, **session["tels"]},
                                    numurs=numurs, kopskaits=len(JAUTAJUMI),
                                    izvele=atbildes.get(str(numurs)),
                                    kluda="Lūdzu, izvēlies vienu atbildi."), 400
@@ -115,6 +116,7 @@ def jautajums(numurs):
         return redirect(url_for("jautajums", numurs=numurs + 1))
 
     return render_template("spele.html", skats="jautajums", jautajums=dati,
+                           tels={**NOKLUSEJUMS, **session["tels"]},
                            numurs=numurs, kopskaits=len(JAUTAJUMI),
                            izvele=atbildes.get(str(numurs)))
 

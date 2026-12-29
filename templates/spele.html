@@ -10,6 +10,9 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='garderobe.css') }}">
   <script defer src="{{ url_for('static', filename='lelle.js') }}"></script>
   <script defer src="{{ url_for('static', filename='izvele.js') }}"></script>
+  {% if skats == 'jautajums' %}
+    <script defer src="{{ url_for('static', filename='jautajumu_ainas.js') }}"></script>
+  {% endif %}
 </head>
 <body>
   <main class="logs">
@@ -102,13 +105,13 @@
         </div>
         <h1 class="jautajums">{{ jautajums.jautajums }}</h1>
         {% if kluda %}<p class="kluda" role="alert">{{ kluda }}</p>{% endif %}
-        <form method="post" class="atbildes-forma">
+        <form method="post" class="atbildes-forma" data-tels='{{ tels|tojson }}' data-vides="{{ url_for('static', filename='ainas/vides.webp') }}">
           <fieldset>
             <legend class="tikai-lasitajam">Izvēlies vienu atbildi</legend>
             <div class="atbilzu-rezgis foto-rezgis">
               {% for atbilde in jautajums.atbildes %}
                 <label class="atbildes-kartite foto-kartite" title="{{ atbilde.teksts }}">
-                  <span class="atbildes-foto foto-{{ numurs }}-{{ atbilde.id }}" aria-hidden="true"></span>
+                  <span class="atbildes-foto foto-{{ numurs }}-{{ atbilde.id }}" aria-hidden="true"><canvas class="jautajuma-aina" width="400" height="400" data-aina="{{ numurs }}-{{ atbilde.id }}"></canvas></span>
                   <span class="atbildes-rinda"><input type="radio" name="atbilde" value="{{ atbilde.id }}" required
                          {% if izvele == atbilde.id %}checked{% endif %}>
                   <span>{{ atbilde.iss }}</span></span>

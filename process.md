@@ -128,6 +128,22 @@ Vienpadsmit Python/Flask automātiskās pārbaudes veiksmīgas. Jaunā pārbaude
 
 [MI sarunas pieraksts par V3](AI/06_garderobe_un_ilustracijas.md)
 
+## 7. posms – personalizētas atbilžu ainas (29.12.2026.)
+
+### Studentes atsauksmes
+
+V3 tēla veidošanas sadaļu apstiprināju un lūdzu to vairs nemainīt. Ierosināju, lai jautājumu ilustrācijās parādās tieši spēlētāja izveidotais tēls, kas veic atbildē aprakstīto darbību. Citādi tēla izveide spēlē šķiet atrauta no pārējās pieredzes.
+
+### V4 uzlabojums
+
+Izmantojām jau esošo Canvas tēla zīmēšanas funkciju, nemainot garderobi. Flask padod spēlētāja saglabātās tēla izvēles jautājuma HTML, un jaunais JavaScript fails saliek attiecīgajā ainā tēlu, fonu un ar darbību saistītus priekšmetus. Ar MI ģenerētas 12 ilustrētas vides vienā WebP failā, piemēram, akadēmijas gaitenis, lekciju telpa, bibliotēka, kafejnīca un teātra aizkulises. Katram no 42 variantiem definēta atšķirīga aina; tēls tiek kombinēts ar vidi, nelielām pozu izmaiņām un grafiskiem priekšmetiem. Tās ir stilizētas spēles ainas, nevis animācijas. Ja ilgi ielādējas fons, tēls tiek uzzīmēts uz vienkāršas skatuves; bez JavaScript paliek V3 rezerves ilustrācijas.
+
+### Pārbaudes
+
+12 Python/Flask automātiskās pārbaudes veiksmīgas. Jaunā pārbaude apstiprina, ka katrā jautājumā tiek padotas attiecīgās sesijas tēla izvēles, visi 42 ainu identifikatori atbilst apstiprinātajiem jautājumiem un fona fails ir pieejams. Atsevišķā Canvas zīmēšanas testā pārbaudījām 42 ainas ar diviem atšķirīgiem tēliem; katrā aina attēla rezultāts mainījās atbilstoši tēlam, visas 42 ainas bija atšķirīgas, strādāja arī vienkāršotais fons. Garderobes avota faili nav mainīti. Pilns V4 vizuālais izmēģinājums pārlūkā vēl jāveic pašai.
+
+[MI sarunas pieraksts par V4](AI/07_personalizetas_ainas.md)
+
 ## Nākamie darbi
 
 - [x] Izvēlēties tēmu un nosaukumu.
@@ -142,7 +158,9 @@ Vienpadsmit Python/Flask automātiskās pārbaudes veiksmīgas. Jaunā pārbaude
 - [x] Izveidot tēla veidošanas interfeisu, somas sadaļu un gala kartīti.
 - [x] Izmēģināt V2 Codespaces un novērtēt izskatu.
 - [x] Pievienot meitenes/zēna izvēli, vizuālo garderobi un vienotā stilā ilustrētās atbildes.
-- [ ] Vizuāli pārbaudīt V3 Codespaces datorā un telefonā.
+- [x] Izmēģināt V3 tēla veidošanas sadaļu un apstiprināt tās izskatu.
+- [x] Iesaistīt spēlētāja izveidoto tēlu visās 42 jautājumu ainās.
+- [ ] Vizuāli pārbaudīt V4 Codespaces datorā un telefonā.
 - [x] Pievienot atbilžu fotoattēlu kartītes.
 - [ ] Publicēt gatavo aplikāciju un sagatavoties aizstāvēšanai.
 

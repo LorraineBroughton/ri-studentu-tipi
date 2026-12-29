@@ -2,6 +2,9 @@
 from collections import Counter
 from pathlib import Path
 import itertools
+import json
+import re
+from html import unescape
 import unittest
 
 from app import app
@@ -143,6 +146,34 @@ class SpelesTests(unittest.TestCase):
             with self.client.get(f"/static/foto/{i}.webp") as file:
                 self.assertEqual(file.status_code, 200)
                 self.assertEqual(file.mimetype, "image/webp")
+
+    def test_personalizetas_ainas(self):
+        # Ikviens no 42 variantiem saņem īsto sesijas tēlu un ainas identifikatoru.
+        t = {**NOKLUSEJUMS, "dzimums": "zens", "mati": "roza",
+             "frizura": "cope", "apgerbs": "zakete", "aksesuars": "brilles"}
+        self.client.post("/sakt")
+        self.client.post("/tels", data=t)
+        self.client.post("/soma", data={"prieksmets": ["canva", "idejas", "socialais"]})
+        ainu_kods = Path(__file__).with_name("static").joinpath("jautajumu_ainas.js").read_text(encoding="utf-8")
+        kodi = set(re.findall(r'"(\d+-\d+)":\[', ainu_kods))
+        gaiditie = {f"{q['id']}-{a['id']}" for q in JAUTAJUMI for a in q["atbildes"]}
+        self.assertEqual(kodi, gaiditie)
+        self.assertEqual(len(kodi), 42)
+        for q in JAUTAJUMI:
+            lapa = self.client.get(f"/jautajums/{q['id']}").get_data(as_text=True)
+            tels_html = re.search(r"data-tels='([^']+)'", lapa)
+            self.assertIsNotNone(tels_html)
+            self.assertEqual(json.loads(unescape(tels_html.group(1))), t)
+            for a in q["atbildes"]:
+                self.assertIn(f'data-aina="{q["id"]}-{a["id"]}"', lapa)
+            self.client.post(f"/jautajums/{q['id']}", data={"atbilde": q["atbildes"][0]["id"]})
+        # Arī kļūdainas atbildes gadījumā tiek padots pareizais tēls.
+        kluda = self.client.post("/jautajums/1", data={"atbilde": "999"})
+        self.assertEqual(kluda.status_code, 400)
+        self.assertIn('data-tels=', kluda.get_data(as_text=True))
+        with self.client.get("/static/ainas/vides.webp") as file:
+            self.assertEqual(file.status_code, 200)
+            self.assertEqual(file.mimetype, "image/webp")
 
     def test_dazadi_speletaji(self):
         otrs = app.test_client()
