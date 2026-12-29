@@ -1,4 +1,4 @@
-/* Četri MI veidoti fotoattēlu režģi. Katra klase parāda tikai vienu režģa šūnu.
+/* Četri MI veidoti ilustrāciju režģi. Katra klase parāda tikai vienu režģa šūnu.
    Attēliem nav nozīmes Python punktu aprēķinā. */
 .atbildes-foto {
   display:block;
@@ -30,7 +30,7 @@
 .foto-3-2,
 .foto-3-3,
 .foto-3-4 {
-  background-image:url("foto/1.png");
+  background-image:url("foto/1.webp");
   background-size:400% 300%;
 }
 .foto-1-1 { background-position:0.0000% 0.0000%; }
@@ -58,7 +58,7 @@
 .foto-6-2,
 .foto-6-3,
 .foto-6-4 {
-  background-image:url("foto/2.png");
+  background-image:url("foto/2.webp");
   background-size:400% 300%;
 }
 .foto-4-1 { background-position:0.0000% 0.0000%; }
@@ -82,7 +82,7 @@
 .foto-8-2,
 .foto-8-3,
 .foto-8-4 {
-  background-image:url("foto/3.png");
+  background-image:url("foto/3.webp");
   background-size:400% 200%;
 }
 .foto-7-1 { background-position:0.0000% 0.0000%; }
@@ -104,7 +104,7 @@
 .foto-10-3,
 .foto-10-4,
 .foto-10-5 {
-  background-image:url("foto/4.png");
+  background-image:url("foto/4.webp");
   background-size:500% 200%;
 }
 .foto-9-1 { background-position:0.0000% 0.0000%; }
@@ -117,3 +117,4 @@
 .foto-10-3 { background-position:50.0000% 100.0000%; }
 .foto-10-4 { background-position:75.0000% 100.0000%; }
 .foto-10-5 { background-position:100.0000% 100.0000%; }
+

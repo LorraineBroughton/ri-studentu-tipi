@@ -32,7 +32,7 @@ def tela_izveide():
     if "atbildes" not in session:
         return redirect(url_for("sakums"))
 
-    tels = session.get("tels", NOKLUSEJUMS)
+    tels = {**NOKLUSEJUMS, **session.get("tels", {})}
     vards = session.get("vards", "")
     if request.method == "POST":
         jaunais = nolasit_telu(request.form)
@@ -71,7 +71,7 @@ def soma():
             return redirect(url_for("jautajums", numurs=1))
     return render_template("spele.html", skats="soma", tipi=TIPI,
                            ikonas=SOMAS_IKONAS, izvele=izvele, kluda=kluda,
-                           tels=session["tels"]), 400 if kluda else 200
+                           tels={**NOKLUSEJUMS, **session["tels"]}), 400 if kluda else 200
 
 
 def nepabeigta_sagatavosanas_sadalas():
@@ -145,7 +145,7 @@ def rezultats():
     if len(vienadi) == 1:
         tips = vienadi[0]
     return render_template("spele.html", skats="rezultats", tips=TIPI[tips],
-                           punkti=punkti, visi_tipi=TIPI, tels=session["tels"],
+                           punkti=punkti, visi_tipi=TIPI, tels={**NOKLUSEJUMS, **session["tels"]},
                            vards=session.get("vards", ""), soma=session["soma"],
                            ikonas=SOMAS_IKONAS)
 

@@ -109,6 +109,25 @@ Pārbaudījām, ka foto klase ir katrai no 42 atbildēm, visi četri PNG faili t
 
 [MI sarunas pieraksts par V2.2](AI/05_fotoatteli.md)
 
+## 6. posms – garderobes un attēlu pārveide (29.12.2026.)
+
+### Studentes atsauksmes
+
+V2 tēlu izveides sadaļa veiksmīgi atvērās Codespaces. Taču, apskatot nelielo, vienkāršo CSS tēlu, secināju, ka vēlos tuvoties bērnības 2000. gadu ģērbšanas spēļu estētikai. Kā vizuālu atsauci parādīju šāda laika spēles piemēru. Vēlējos, lai var izvēlēties meitenes vai zēna tēlu, un ierosināju fotoattēlus jautājumos aizstāt ar grafiskām ilustrācijām, lai viss ir vienotā stilā.
+
+### V3 uzlabojumi
+
+- Izstrādāts oriģināls divdimensionāls Canvas modes tēla zīmējums ar izstieptāku siluetu un vairākām atsevišķām zīmējuma kārtām: mati, ķermenis, apģērbs, apavi, aksesuāri.
+- Pievienota izvēle „Meitene” vai „Zēns”. Izvēles tiek pārbaudītas Python, saglabātas Flask sesijā un atveidotas gan garderobē, gan gala kartītē. Tēla izskats, tostarp dzimuma izvēle, neietekmē punktus.
+- Nolaižamās izvēlnes aizstātas ar vizuālām kartītēm un četrām garderobes cilnēm. Matiem, apģērbam, apaviem un aksesuāriem var apskatīt priekšskatījumus, ādas un matu krāsām – krāsu paraugus. Abi tēli var izvēlēties visas garderobes iespējas.
+- Saglabājām iepriekšējo violeto interfeisu un spēles loģiku. 42 fotoattēlus aizstājām ar jaunām MI ģenerētām oriģinālām ilustrācijām, kas veidotas vienotā retro modes spēļu noskaņā. Attēlus glabājam WebP formātā, lai ātrāk ielādētos telefonos. V2 fotoattēli pieejami repozitorija versiju vēsturē.
+
+### Pārbaudes
+
+Vienpadsmit Python/Flask automātiskās pārbaudes veiksmīgas. Jaunā pārbaude apstiprina abu tēlu izvēļu pieņemšanu un atveidi rezultātā un nederīgas izvēles noraidīšanu. Attēlu pārbaude apstiprina visas 42 atbilžu klases un četru WebP failu pieejamību. Jauno Canvas tēlu zīmējumu pārbaudījām atsevišķi ar vairākiem vizuāliem paraugiem; pilna interfeisa pārbaude datorā un telefonā vēl jāveic Codespaces.
+
+[MI sarunas pieraksts par V3](AI/06_garderobe_un_ilustracijas.md)
+
 ## Nākamie darbi
 
 - [x] Izvēlēties tēmu un nosaukumu.
@@ -121,6 +140,9 @@ Pārbaudījām, ka foto klase ir katrai no 42 atbildēm, visi četri PNG faili t
 - [x] Veikt V1 automātiskās pārbaudes.
 - [x] Izmēģināt prototipu Codespaces pārlūkprogrammā un dokumentēt lietotāja pieredzi.
 - [x] Izveidot tēla veidošanas interfeisu, somas sadaļu un gala kartīti.
-- [ ] Vizuāli pārbaudīt V2 Codespaces datorā un telefonā.
+- [x] Izmēģināt V2 Codespaces un novērtēt izskatu.
+- [x] Pievienot meitenes/zēna izvēli, vizuālo garderobi un vienotā stilā ilustrētās atbildes.
+- [ ] Vizuāli pārbaudīt V3 Codespaces datorā un telefonā.
 - [x] Pievienot atbilžu fotoattēlu kartītes.
 - [ ] Publicēt gatavo aplikāciju un sagatavoties aizstāvēšanai.
+

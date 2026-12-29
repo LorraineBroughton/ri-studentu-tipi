@@ -33,7 +33,7 @@ Ja būs iespējams, vēlāk pievienosim sadaļu „Iepazīsti savu kursu”, kur
 - Ideju vulkāns
 - Akadēmijas sociālais tauriņš
 
-Spēlē būs 10 jautājumi. Pilns apstiprinātais saturs un punktu sistēma pieejama [spēles satura dokumentā](speles_saturs.md). Atbilžu kartītēs izmantojam MI ģenerētus fotoattēlus un īsus parakstus, iedvesmojoties no 2000. gadu digitālās kameras estētikas.
+Spēlē būs 10 jautājumi. Pilns apstiprinātais saturs un punktu sistēma pieejama [spēles satura dokumentā](speles_saturs.md). Atbilžu kartītēs izmantojam 42 MI ģenerētas ilustrācijas ar īsiem parakstiem, vienotā 2000. gadu modes spēļu iedvesmotā grafikā.
 
 ## Tehniskais plāns
 
@@ -67,12 +67,14 @@ python -m unittest -v
 - `templates/spele.html` – spēles interfeiss.
 - `static/stils.css` – izskats un pielāgošanās ekrāna platumam.
 - `requirements.txt` – nepieciešamā Flask bibliotēka.
-- `test_spele.py` – desmit automātiskās pārbaudes.
+- `test_spele.py` – vienpadsmit automātiskās pārbaudes.
 - `tels.py` – avatara izvēļu saraksts un pārbaude.
-- `templates/tels.html` – atkārtoti izmantojamais tēla zīmējums.
+- `templates/tels.html` – tēla un vizuālo garderobes izvēļu HTML elementi.
+- `static/lelle.js` – oriģināls slāņains Canvas tēla zīmējums, kas mainās atbilstoši izvēlēm.
+- `static/garderobe.css` – garderobes kartīšu un ciļņu stils.
 - `static/izvele.js` – tēla priekšskatījums un somas izvēļu skaitītājs pārlūkā.
-- `static/foto.css` – atbilžu fotoattēlu stili (CSS fona pozīcijas).
-- `static/foto/` – četri MI ģenerēti fotoattēlu režģi 42 atbildēm.
+- `static/foto.css` – atbilžu ilustrāciju stili (CSS fona pozīcijas).
+- `static/foto/` – četri MI ģenerētu ilustrāciju režģi WebP formātā (42 atbildes).
 
 Spēles sesija ir atsevišķa katram pārlūkam. Publicējot Vercel, jāiestata stabila slepenā vides mainīgā `SECRET_KEY` vērtība; to neglabājam repozitorijā.
 
@@ -81,7 +83,8 @@ Spēles sesija ir atsevišķa katram pārlūkam. Publicējot Vercel, jāiestata 
 - V1: vienkāršs tests ar jautājumiem, punktu sistēmu un rezultātu (izstrādāts; automātiskās pārbaudes izturētas).
 - V2.1: tēla izveide, somas izvēles, retro interfeiss un personalizēta rezultāta kartīte (izstrādāts; automātiskās pārbaudes izturētas).
 - V2.2: 42 atbilžu fotoattēlu kartītes (izstrādāts; automātiskās pārbaudes izturētas).
-- V3: papildu iespējas, piemēram, lejupielādējama kartīte un kopīgā statistika, ja tās būs vajadzīgas un īstenojamas.
+- V3: meitenes un zēna tēls, vizuāla garderobe ar apģērbu kartītēm, garākas modes ilustrācijas proporcijas un 42 grafiskas atbildes (izstrādāts; automātiskās pārbaudes izturētas).
+- V4: papildu iespējas, piemēram, lejupielādējama kartīte un kopīgā statistika, ja tās būs vajadzīgas un īstenojamas.
 
 Pēc katra posma pārbaudīsim, kas darbojas, un dokumentēsim izmaiņas. Aizstāvēšanā svarīgāka ir izpratne par izstrādes procesu nekā funkciju skaits.
 
@@ -97,4 +100,7 @@ Pēc katra posma pārbaudīsim, kas darbojas, un dokumentēsim izmaiņas. Aizst�
 
 - [MI sarunas pieraksts: atbilžu fotoattēli](AI/05_fotoatteli.md)
 
-**Pašreizējais statuss:** V1 prototips veiksmīgi palaists Codespaces. V2 papildināts ar tēlu, somas izvēli un personalizētu rezultātu, kā arī 42 atbilžu fotoattēliem; desmit automātiskās pārbaudes izturētas. V2 vēl jāizmēģina pašai Codespaces. Publicēšana Vercel vēl priekšā.
+- [MI sarunas pieraksts: tēla garderobes un ilustrāciju pārveide](AI/06_garderobe_un_ilustracijas.md)
+
+**Pašreizējais statuss:** V1 un V2 veiksmīgi atvērti Codespaces. Pēc V2 vizuālā izmēģinājuma izstrādāta V3 ar izvēli „Meitene” vai „Zēns”, vizuālu garderobi un 42 jaunām ilustrācijām. Vienpadsmit Python/Flask pārbaudes izturētas. V3 vēl jāizmēģina Codespaces pārlūkā. Publicēšana Vercel vēl priekšā.
+

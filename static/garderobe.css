@@ -1,0 +1,59 @@
+/* V3. Tēla oriģinālā modes ilustrācija un vizuāla garderobe. */
+.logs:has(#tela-forma) { width:min(100%,920px); }
+.tela-darbnica { grid-template-columns:minmax(220px,.9fr) minmax(0,1.35fr); gap:22px; align-items:start; }
+.modes-spogulis {
+  min-height:450px; padding:16px 10px 6px; border:3px double #b897d3;
+  background:radial-gradient(ellipse at 50% 30%,#fff5fb 0%,#eddbf6 64%,#d1b4e5 100%);
+}
+.modes-spogulis::before,.modes-spogulis::after {
+  content:"✧"; position:absolute; font-size:2.7rem; color:#b492c9; top:14px; left:15px; pointer-events:none;
+}
+.modes-spogulis::after { top:auto;left:auto;bottom:15px;right:15px;font-size:1.75rem; }
+.lelle { width:min(100%,260px); position:relative; }
+.tela-zimejums { width:100%; height:auto; display:block; }
+.rezultata-tels .lelle { width:min(100%,220px); }
+.garderobe { background:#eee2f9; border:2px solid #b597d5; border-radius:11px; overflow:hidden; }
+.garderobas-cilnes { display:flex; gap:4px; background:#ccb3e5; padding:7px; }
+.garderobas-cilnes[hidden],[data-garderoba][hidden] { display:none !important; }
+.garderobas-cilne {
+  flex:1; min-width:0; border:1px solid #ac87ca; border-radius:6px; background:linear-gradient(#fff5fa,#ead3ef);
+  color:#553476; cursor:pointer; padding:10px 3px; font: bold .78rem Verdana,sans-serif;
+}
+.garderobas-cilne[aria-pressed=true] { color:#fff; background:linear-gradient(#9164b5,#6f4797); border-color:#69418f; box-shadow:inset 0 1px 0 #f7e8f977; }
+.garderobas-cilne:focus-visible { outline:3px solid #8a459d; outline-offset:2px; }
+[data-garderoba] { padding:14px; min-height:293px; }
+.garderobas-grupa { margin-bottom:13px; }
+.garderobas-grupa:last-child { margin-bottom:0; }
+.garderobas-grupa legend { padding:0; font-size:.86rem; font-weight:bold; margin-bottom:8px; }
+.garderobas-kartites { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; }
+.dzimuma-rezgis { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.krasu-rezgis { grid-template-columns:repeat(5,minmax(0,1fr)); }
+.garderobas-kartite {
+  position:relative; cursor:pointer; min-width:0; display:flex; flex-direction:column; gap:5px; justify-content:center; align-items:center;
+  text-align:center; font-size:.72rem; line-height:1.25; padding:8px 4px; border-radius:7px; background:#fcf8ff;
+  border:2px solid #c9b5df; min-height:46px; transition:background .12s,border .12s;
+}
+.garderobas-kartite input { position:absolute; width:1px; height:1px; opacity:0; left:5px;top:5px; }
+.garderobas-kartite:has(input:checked) { border-color:#7953a5; background:#e2cdef; box-shadow:inset 0 1px 0 #fff; }
+.garderobas-kartite:has(input:checked)::after { content:"✓"; position:absolute; top:3px;right:4px; font-size:.8rem; color:#684292; font-weight:bold; }
+.garderobas-kartite:focus-within { outline:2px solid #8a459d; outline-offset:2px; }
+.garderobas-paraugs { display:block; width:100%; aspect-ratio:144/112; max-height:72px; object-fit:contain; }
+.krasas-paraugs { width:28px;height:28px;border:1px solid #98768e;border-radius:50%;box-shadow:inset 1px 2px 3px #ffffff60; }
+.ada-gaisa{background:#f2c6a6}.ada-silta{background:#e3ad82}.ada-videja{background:#bd8560}.ada-tumsa{background:#8e573b}.ada-dzila{background:#68402f}
+.mati-gaisi{background:#cc9e53}.mati-bruni{background:#68412d}.mati-melni{background:#3a3343}.mati-rudzi{background:#af563b}.mati-roza{background:#cc78a5}
+@media (max-width:620px) {
+  .tela-darbnica { grid-template-columns:1fr; gap:12px; }
+  .modes-spogulis { min-height:0; padding:8px; }
+  .modes-spogulis .lelle { width:min(100%,160px); }
+  [data-garderoba] { min-height:0; padding:10px; }
+  .garderobas-paraugs { max-height:61px; }
+  .garderobas-cilne { font-size:.73rem; }
+  .garderobas-kartite { padding:6px 3px; }
+  .krasu-rezgis { gap:4px; }
+  .krasu-rezgis .garderobas-kartite { font-size:.66rem; }
+}
+@media(max-width:350px) {
+  .garderobas-cilnes { gap:2px;padding:4px; }
+  .garderobas-cilne { font-size:.66rem; }
+  .krasu-rezgis { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}

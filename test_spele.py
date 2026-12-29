@@ -100,6 +100,23 @@ class SpelesTests(unittest.TestCase):
             self.assertEqual(sesija["vards"], "Tests")
             self.assertEqual(len(sesija["soma"]), 3)
 
+    def test_meitenes_un_zena_tels(self):
+        for dzimums in ["meitene", "zens"]:
+            self.client.post("/sakt")
+            lapa = self.client.get("/tels").get_data(as_text=True)
+            self.assertIn('value="meitene"', lapa)
+            self.assertIn('value="zens"', lapa)
+            self.assertEqual(self.client.post("/tels", data={**NOKLUSEJUMS, "dzimums": "nederigs"}).status_code, 400)
+            self.assertEqual(self.client.post("/tels", data={**NOKLUSEJUMS, "dzimums": dzimums}).status_code, 302)
+            with self.client.session_transaction() as sesija:
+                self.assertEqual(sesija["tels"]["dzimums"], dzimums)
+            self.assertIn(f'data-dzimums="{dzimums}"', self.client.get("/tels").get_data(as_text=True))
+            self.client.post("/soma", data={"prieksmets": ["canva", "idejas", "socialais"]})
+            izveles = izveleties_tipam("canva")
+            for q in JAUTAJUMI:
+                self.client.post(f"/jautajums/{q['id']}", data={"atbilde": izveles[str(q['id'])]})
+            self.assertIn(f'data-dzimums="{dzimums}"', self.client.get("/rezultats").get_data(as_text=True))
+
     def test_somas_punkti(self):
         atbildes = izveleties_tipam("canva")
         b = aprekinat_punktus(atbildes)
@@ -123,9 +140,9 @@ class SpelesTests(unittest.TestCase):
             self.client.post(f"/jautajums/{q['id']}", data={"atbilde": q["atbildes"][0]["id"]})
         self.assertEqual(skaits, 42)
         for i in range(1, 5):
-            with self.client.get(f"/static/foto/{i}.png") as file:
+            with self.client.get(f"/static/foto/{i}.webp") as file:
                 self.assertEqual(file.status_code, 200)
-                self.assertEqual(file.mimetype, "image/png")
+                self.assertEqual(file.mimetype, "image/webp")
 
     def test_dazadi_speletaji(self):
         otrs = app.test_client()
@@ -138,3 +155,4 @@ class SpelesTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
