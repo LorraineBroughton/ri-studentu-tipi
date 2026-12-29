@@ -4,7 +4,7 @@ import os
 import secrets
 from flask import Flask, abort, redirect, render_template, request, session, url_for
 from logika import JAUTAJUMI, TIPI, aprekinat_punktus, lideri
-from tels import IZVELES, nolasit_telu, saglabata_tela_izveles
+from tels import IZVELES, IZVELES_ZENAM, nolasit_telu, saglabata_tela_izveles
 
 app = Flask(__name__)
 # Lokālai testēšanai pietiek ar nejaušu atslēgu. Vercel jānorāda stabila SECRET_KEY.
@@ -39,13 +39,13 @@ def tela_izveide():
         vards = request.form.get("vards", "").strip()[:24]
         if jaunais is None:
             return render_template("spele.html", skats="tels", tels=tels,
-                                   vards=vards, izveles=IZVELES,
+                                   vards=vards, izveles=IZVELES, izveles_zenam=IZVELES_ZENAM,
                                    kluda="Lūdzu, pārbaudi tēla izvēles. Vari izvēlēties līdz 3 dažādiem aksesuāriem."), 400
         session["tels"] = jaunais
         session["vards"] = vards
         return redirect(url_for("soma"))
     return render_template("spele.html", skats="tels", tels=tels,
-                           vards=vards, izveles=IZVELES)
+                           vards=vards, izveles=IZVELES, izveles_zenam=IZVELES_ZENAM)
 
 
 SOMAS_IKONAS = {"canva": "💻", "pasakumi": "📅", "kultura": "📷",

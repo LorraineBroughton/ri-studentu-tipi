@@ -13,9 +13,30 @@ if (telaForma && priekšskatijums) {
   const bezAksesuariem = aksesuari.find(a => a.value === "nav");
   const piederumi = aksesuari.filter(a => a.value !== "nav");
   let aktiva = "tels";
-  let frizuraMainita = priekšskatijums.dataset.frizura !== (priekšskatijums.dataset.dzimums === "zens" ? "isi" : "gari");
+  const atseviskaGarderobe = [...telaForma.querySelectorAll("[data-telam]")];
+  const saglabatasIzveles = {
+    meitene: {frizura:"gari", apgerbs:"dzemperis"},
+    zens: {frizura:"isi", apgerbs:"hudijs"}
+  };
+  let aktivaisTels = priekšskatijums.dataset.dzimums;
+  saglabatasIzveles[aktivaisTels] = {
+    frizura:priekšskatijums.dataset.frizura, apgerbs:priekšskatijums.dataset.apgerbs
+  };
+  function mainitGarderobi(dzimums) {
+    // Atceramies katra tēla izvēli; iesniedzami ir tikai aktīvā tēla lauki.
+    atseviskaGarderobe.forEach(g => {
+      g.hidden = g.dataset.telam !== dzimums;
+      g.disabled = g.hidden;
+    });
+    atseviskaGarderobe.filter(g => !g.disabled).forEach(g => {
+      const lauki = [...g.querySelectorAll('input[type="radio"]')];
+      const izvele = lauki.find(l => l.value === saglabatasIzveles[dzimums][l.name]) || lauki[0];
+      izvele.checked = true;
+    });
+    aktivaisTels = dzimums;
+  }
   function atjaunotTelu() {
-    telaForma.querySelectorAll('input[type="radio"][data-tela-izvele]:checked').forEach((lauks) => {
+    telaForma.querySelectorAll('input[type="radio"][data-tela-izvele]:checked:enabled').forEach((lauks) => {
       priekšskatijums.dataset[lauks.dataset.telaIzvele] = lauks.value;
     });
     const izveletie = piederumi.filter(a => a.checked);
@@ -25,6 +46,7 @@ if (telaForma && priekšskatijums) {
     document.getElementById("aksesuari-skaits").textContent = izveletie.length + " / 3";
     window.zimetTelu(priekšskatijums.querySelector("canvas"), priekšskatijums.dataset);
     paraugi.forEach((paraugs) => {
+      if (paraugs.closest("[data-telam]")?.hidden) return;
       const t = {...priekšskatijums.dataset, [paraugs.dataset.prieksmets]: paraugs.dataset.vertiba};
       window.zimetTelu(paraugs, t, paraugs.dataset.prieksmets);
     });
@@ -38,15 +60,15 @@ if (telaForma && priekšskatijums) {
     if (lauks.name === "aksesuars" && lauks.value === "nav" && lauks.checked) {
       piederumi.forEach(a => { a.checked = false; });
     }
-    if (lauks.name === "frizura") frizuraMainita = true;
-    if (lauks.name === "dzimums" && !frizuraMainita) {
-      // Sākotnējā frizūra atbilst tēla noklusējumam; vēlāk var izvēlēties jebkuru.
-      telaForma.querySelector(`[name="frizura"][value="${lauks.value === "zens" ? "isi" : "gari"}"]`).checked = true;
+    if (lauks.name === "frizura" || lauks.name === "apgerbs") {
+      saglabatasIzveles[aktivaisTels][lauks.name] = lauks.value;
     }
+    if (lauks.name === "dzimums") mainitGarderobi(lauks.value);
     atjaunotTelu();
   }));
   cilnes.forEach(p => p.addEventListener("click", () => paraditGarderobi(p.dataset.cilne)));
   telaForma.querySelector(".garderobas-cilnes").hidden = false;
+  mainitGarderobi(aktivaisTels);
   paraditGarderobi(aktiva);
   atjaunotTelu();
 }

@@ -62,3 +62,4 @@
 .aksesuari-norade { display:flex; justify-content:space-between; align-items:center; gap:8px; margin:0 0 9px; font-size:.75rem; }
 #aksesuari-skaits { font-weight:bold; white-space:nowrap; color:#684292; }
 .garderobas-kartite:has(input:disabled) { opacity:.58; cursor:not-allowed; }
+[data-telam][hidden] { display:none !important; }

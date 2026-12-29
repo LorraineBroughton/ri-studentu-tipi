@@ -5,9 +5,9 @@
 </div>
 {% endmacro %}
 
-{% macro garderobas_izvele(atslega, izveles, tels) %}
+{% macro garderobas_izvele(atslega, izveles, tels, dzimums=none) %}
 {% set virsraksts, varianti = izveles[atslega] %}
-<fieldset class="garderobas-grupa">
+<fieldset class="garderobas-grupa" {% if dzimums %}data-telam="{{ dzimums }}" {% if tels.dzimums != dzimums %}hidden disabled{% endif %}{% endif %}>
   <legend>{{ virsraksts }}</legend>
   {% if atslega == 'aksesuars' %}
     <p class="aksesuari-norade">Izvēlies līdz 3 aksesuāriem. <span id="aksesuari-skaits" aria-live="polite">{{ tels.aksesuars|length }} / 3</span></p>
@@ -18,7 +18,7 @@
       {% if atslega == 'aksesuars' %}
         <input type="checkbox" name="{{ atslega }}" value="{{ vertiba }}" {% if vertiba in tels[atslega] or (vertiba == 'nav' and not tels[atslega]) %}checked{% endif %} data-tela-izvele="{{ atslega }}">
       {% else %}
-        <input type="radio" name="{{ atslega }}" value="{{ vertiba }}" {% if tels[atslega] == vertiba %}checked{% endif %} data-tela-izvele="{{ atslega }}" required>
+        <input type="radio" name="{{ atslega }}" value="{{ vertiba }}" {% if tels[atslega] == vertiba and (not dzimums or dzimums == tels.dzimums) %}checked{% endif %} data-tela-izvele="{{ atslega }}" required>
       {% endif %}
       {% if atslega in ['ada','mati'] %}
         <span class="krasas-paraugs {{ atslega }}-{{ vertiba }}" aria-hidden="true"></span>

@@ -176,6 +176,22 @@ Visas 14 Python/Flask pārbaudes veiksmīgas. JavaScript sintakse pārbaudīta, 
 
 [MI sarunas pieraksts par V6](AI/09_roku_pozas.md)
 
+## 10. posms – atšķirīgas zēnu garderobes iespējas (29.12.2026.)
+
+### Studentes atsauksmes
+
+V6 roku pozas apstiprināju. Pamanīju, ka abu tēlu frizūru un apģērbu izvēles sakrīt, tāpēc ierosināju izveidot zēniem atšķirīgu garderobi.
+
+### V7 uzlabojums
+
+Python failā `tels.py` definētas atsevišķas zēnu frizūru un apģērbu izvēles. Zēnam piecas frizūras un seši apģērba komplekti, tostarp hūdijs ar cargo biksēm, T-krekls ar džinsiem, krekls virs T-krekla, bomberjaka, uzvalks un treniņtērps. Meitenes izvēles nav mainītas. Ādas toņi, matu krāsas, apavi un aksesuāri ir kopīgi. Pārslēdzot tēlu, pārlūkprogramma parāda attiecīgās garderobes kartītes, atceras katra tēla izvēli un nosūta tikai aktīvā tēla datus. Python nepieņem otram tēlam paredzētus frizūru vai apģērbu identifikatorus. Veca zēna tēla sesija tiek pielāgota līdzīgajai jaunajai izvēlei. Vienota apģērbu palete nodrošina pareizu piedurkņu krāsu arī jautājumu ainās.
+
+### Pārbaudes
+
+17 Python/Flask testi veiksmīgi, tostarp katra jaunā komplekta un frizūras kombinācijas saglabāšana, nederīgu izvēļu noraidīšana, formas aktīvo lauku pārbaude un vecas sesijas pielāgošana. Canvas pārbaudē salīdzinātas 24 iepriekšējās meiteņu frizūru un apģērba kombinācijas (nemainīgas), atveidotas 30 zēnu kombinācijas un 252 jautājumu ainas (42 ainas ar katru no sešiem jaunajiem komplektiem). Pārlūka automātisko pārbaudi lokāli nevarēja palaist; V7 vizuālais izmēģinājums Codespaces vēl jāveic.
+
+[MI sarunas pieraksts par V7](AI/10_zenu_garderobe.md)
+
 ## Nākamie darbi
 
 - [x] Izvēlēties tēmu un nosaukumu.
@@ -196,7 +212,9 @@ Visas 14 Python/Flask pārbaudes veiksmīgas. JavaScript sintakse pārbaudīta, 
 - [x] Pielāgot apģērbu tēlam un ieviest vairāku aksesuāru izvēli.
 - [x] Izmēģināt V5 un apstiprināt apģērba piegulumu.
 - [x] Izlabot roku pozas personalizētajās jautājumu ainās.
-- [ ] Vizuāli pārbaudīt V6 Codespaces datorā un telefonā.
+- [x] Izmēģināt V6 un apstiprināt roku uzlabojumu.
+- [x] Izveidot zēniem atšķirīgas frizūru un apģērba izvēles.
+- [ ] Vizuāli pārbaudīt V7 Codespaces datorā un telefonā.
 - [x] Pievienot atbilžu fotoattēlu kartītes.
 - [ ] Publicēt gatavo aplikāciju un sagatavoties aizstāvēšanai.
 

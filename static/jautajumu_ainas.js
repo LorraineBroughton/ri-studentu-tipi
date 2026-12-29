@@ -29,7 +29,6 @@
     "10-5":[4,"grupa","kontakti"]
   };
   const adas={gaisa:"#f2c6a6",silta:"#e3ad82",videja:"#bd8560",tumsa:"#8e573b",dzila:"#68402f"};
-  const drapes={dzemperis:"#a990cb",zakete:"#665775",kleita:"#d98db7",krekls:"#8da8b2",tumss:"#3f394c",dzinsi:"#7b97b7"};
   const ink="#523b51", krem="#fff2e3", roz="#dd99b5", vio="#a98ac8", teal="#81a3a5";
   function illustrator(canvas, t, key, background, avatar, peers, pozeti = {}) {
     const spec=ainas[key]; if(!spec) return false;
@@ -37,9 +36,9 @@
     const c=canvas.getContext("2d"); c.save();
     c.clearRect(0,0,canvas.width,canvas.height);c.scale(canvas.width/400,canvas.height/400);
     c.lineJoin="round";c.lineCap="round";
-    const skin=adas[t.ada]||adas.gaisa, apgerbs=drapes[t.apgerbs]||drapes.dzemperis;
-    const garasPiedurknes=["dzemperis","zakete","dzinsi"].includes(t.apgerbs);
-    const rokuKrasa=garasPiedurknes?apgerbs:skin;
+    const skin=adas[t.ada]||adas.gaisa, apgerbs=window.riApgerbs[t.apgerbs]||window.riApgerbs.dzemperis;
+    const garasPiedurknes=apgerbs.garas;
+    const rokuKrasa=garasPiedurknes?apgerbs.top:skin;
     const path=(d,fill,stroke=ink,w=2)=>{
       const p=new Path2D(d);if(fill){c.fillStyle=fill;c.fill(p)}if(stroke){c.lineWidth=w;c.strokeStyle=stroke;c.stroke(p)}
     };

@@ -9,7 +9,7 @@ import unittest
 
 from app import app
 from logika import JAUTAJUMI, TIPI, aprekinat_punktus, lideri
-from tels import NOKLUSEJUMS
+from tels import NOKLUSEJUMS, NOKLUSEJUMS_ZENAM, IZVELES, IZVELES_ZENAM, saglabata_tela_izveles
 
 
 def izveleties_tipam(tips):
@@ -110,7 +110,8 @@ class SpelesTests(unittest.TestCase):
             self.assertIn('value="meitene"', lapa)
             self.assertIn('value="zens"', lapa)
             self.assertEqual(self.client.post("/tels", data={**NOKLUSEJUMS, "dzimums": "nederigs"}).status_code, 400)
-            self.assertEqual(self.client.post("/tels", data={**NOKLUSEJUMS, "dzimums": dzimums}).status_code, 302)
+            noklusejums = NOKLUSEJUMS_ZENAM if dzimums == "zens" else NOKLUSEJUMS
+            self.assertEqual(self.client.post("/tels", data=noklusejums).status_code, 302)
             with self.client.session_transaction() as sesija:
                 self.assertEqual(sesija["tels"]["dzimums"], dzimums)
             self.assertIn(f'data-dzimums="{dzimums}"', self.client.get("/tels").get_data(as_text=True))
@@ -119,6 +120,41 @@ class SpelesTests(unittest.TestCase):
             for q in JAUTAJUMI:
                 self.client.post(f"/jautajums/{q['id']}", data={"atbilde": izveles[str(q['id'])]})
             self.assertIn(f'data-dzimums="{dzimums}"', self.client.get("/rezultats").get_data(as_text=True))
+
+    def test_atseviskas_garderobes(self):
+        for noklusejums, izveles in [(NOKLUSEJUMS, IZVELES),
+                                     (NOKLUSEJUMS_ZENAM, IZVELES_ZENAM)]:
+            for frizura, apgerbs in itertools.product(izveles["frizura"][1], izveles["apgerbs"][1]):
+                self.client.post("/sakt")
+                t = {**noklusejums, "frizura": frizura, "apgerbs": apgerbs}
+                self.assertEqual(self.client.post("/tels", data=t).status_code, 302)
+                with self.client.session_transaction() as sesija:
+                    self.assertEqual(sesija["tels"], t)
+        self.client.post("/sakt")
+        for t in [{**NOKLUSEJUMS_ZENAM, "apgerbs": "kleita"},
+                  {**NOKLUSEJUMS_ZENAM, "frizura": "cope"},
+                  {**NOKLUSEJUMS, "apgerbs": "uzvalks"},
+                  {**NOKLUSEJUMS, "frizura": "cirtas"}]:
+            self.assertEqual(self.client.post("/tels", data=t).status_code, 400)
+
+    def test_garderobas_formas_grupas(self):
+        for t in (NOKLUSEJUMS, NOKLUSEJUMS_ZENAM):
+            self.client.post("/sakt")
+            self.client.post("/tels", data=t)
+            lapa = self.client.get("/tels").get_data(as_text=True)
+            grupas = re.findall(r'<fieldset class="garderobas-grupa" data-telam="([^"]+)"([^>]*)>', lapa)
+            self.assertEqual(len(grupas), 4)
+            for dzimums, atributi in grupas:
+                self.assertEqual("disabled" in atributi, dzimums != t["dzimums"])
+                self.assertEqual("hidden" in atributi, dzimums != t["dzimums"])
+
+    def test_veca_zena_garderobe(self):
+        vecais = {**NOKLUSEJUMS, "dzimums": "zens", "frizura": "vilni",
+                  "apgerbs":"dzinsi", "aksesuars": ["brilles"]}
+        saglabatais = saglabata_tela_izveles(vecais)
+        self.assertEqual(saglabatais["frizura"], "cirtas")
+        self.assertEqual(saglabatais["apgerbs"], "bomberjaka")
+        self.assertEqual(saglabatais["aksesuars"], ["brilles"])
 
     def test_vairaki_aksesuari(self):
         for piederumi in [[], ["brilles"], ["brilles", "soma"],
@@ -176,8 +212,8 @@ class SpelesTests(unittest.TestCase):
 
     def test_personalizetas_ainas(self):
         # Ikviens no 42 variantiem saņem īsto sesijas tēlu un ainas identifikatoru.
-        t = {**NOKLUSEJUMS, "dzimums": "zens", "mati": "roza",
-             "frizura": "cope", "apgerbs": "zakete", "aksesuars": ["brilles", "soma", "kamera"]}
+        t = {**NOKLUSEJUMS_ZENAM, "mati": "roza",
+             "frizura": "cirtas", "apgerbs": "uzvalks", "aksesuars": ["brilles", "soma", "kamera"]}
         self.client.post("/sakt")
         self.client.post("/tels", data=t)
         self.client.post("/soma", data={"prieksmets": ["canva", "idejas", "socialais"]})

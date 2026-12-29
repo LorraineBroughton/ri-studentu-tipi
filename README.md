@@ -67,7 +67,7 @@ python -m unittest -v
 - `templates/spele.html` – spēles interfeiss.
 - `static/stils.css` – izskats un pielāgošanās ekrāna platumam.
 - `requirements.txt` – nepieciešamā Flask bibliotēka.
-- `test_spele.py` – četrpadsmit automātiskās pārbaudes.
+- `test_spele.py` – septiņpadsmit automātiskās pārbaudes.
 - `tels.py` – avatara izvēļu saraksts un pārbaude.
 - `templates/tels.html` – tēla un vizuālo garderobes izvēļu HTML elementi.
 - `static/lelle.js` – oriģināls slāņains Canvas tēla zīmējums, kas mainās atbilstoši izvēlēm.
@@ -89,7 +89,8 @@ Spēles sesija ir atsevišķa katram pārlūkam. Publicējot Vercel, jāiestata 
 - V4: spēlētāja izveidotais tēls 42 personalizētās jautājumu ainās; tēla veidošanas sadaļa un punktu loģika nemainīta (izstrādāts; automātiskās pārbaudes izturētas).
 - V5: uzlabots apģērba piegulums un roku novietojums abiem tēliem, iespējams izvēlēties 0–3 dažādus aksesuārus vienlaikus.
 - V6: savienotas roku pozas personalizētajās jautājumu ainās, bez dubultām rokām; garderobes un rezultāta tēls nemainīts.
-- V7: papildu iespējas, piemēram, lejupielādējama kartīte un kopīgā statistika, ja tās būs vajadzīgas un īstenojamas.
+- V7: atsevišķa zēnu garderobe ar piecām frizūrām un sešiem apģērba komplektiem; meiteņu garderobe saglabāta.
+- V8: papildu iespējas, ja tās būs vajadzīgas un īstenojamas.
 
 Pēc katra posma pārbaudīsim, kas darbojas, un dokumentēsim izmaiņas. Aizstāvēšanā svarīgāka ir izpratne par izstrādes procesu nekā funkciju skaits.
 
@@ -113,5 +114,7 @@ Pēc katra posma pārbaudīsim, kas darbojas, un dokumentēsim izmaiņas. Aizst�
 
 - [MI sarunas pieraksts: roku pozas jautājumu ainās](AI/09_roku_pozas.md)
 
-**Pašreizējais statuss:** V1–V5 izmēģinātas Codespaces, V5 apģērba piegulums apstiprināts. V6 izlabota roku pozu zīmēšana jautājumu ainās, saglabājot garderobi un spēles loģiku. Visas 14 Python/Flask pārbaudes izturētas; V6 vēl jāizmēģina Codespaces pārlūkā. Publicēšana Vercel vēl priekšā.
+- [MI sarunas pieraksts: atsevišķa zēnu garderobe](AI/10_zenu_garderobe.md)
+
+**Pašreizējais statuss:** V1–V6 izmēģinātas Codespaces, V6 roku pozu uzlabojums apstiprināts. V7 izveidota atsevišķa zēnu garderobe un pārbaudīta tās atveide jautājumu ainās. Visas 17 Python/Flask pārbaudes izturētas; V7 vēl jāizmēģina Codespaces pārlūkā. Publicēšana Vercel vēl priekšā.
 
