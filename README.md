@@ -23,16 +23,17 @@ Spēles mērķis ir izklaidējošā veidā parādīt dažādus RI studentu parad
 
 Ja būs iespējams, vēlāk pievienosim sadaļu „Iepazīsti savu kursu”, kurā būs redzama anonīma kopējā rezultātu statistika, un iespēju lejupielādēt kartīti.
 
-## Sākotnējās idejas studentu tipiem
+## Septiņi studentu tipi
 
 - Canva perfekcionists
-- Pasākumu magnāts
-- Kultūras snobs
-- Deadline dīdžejs
-- Kafejnīcu rezidents
-- Ideju miljonārs
+- Pasākumu dvēsele
+- Kultūras gardēdis
+- Plkst. 23.59 leģenda
+- Pigas karalis
+- Ideju vulkāns
+- Akadēmijas sociālais tauriņš
 
-Nosaukumi un apraksti izstrādes laikā var mainīties; gala spēles saturu pielāgosim latviešu valodai.
+Spēlē būs 10 jautājumi. Pilns apstiprinātais saturs un punktu sistēma pieejama [spēles satura dokumentā](speles_saturs.md). Vēlāk plānojam atbilžu kartītes ar fotoattēliem un īsiem parakstiem, iedvesmojoties no 2000. gadu digitālās kameras estētikas.
 
 ## Tehniskais plāns
 
@@ -43,7 +44,7 @@ Sākotnēji apsveram Flask (Python) kopā ar HTML un CSS interfeisam, GitHub Cod
 ## Izstrādes posmi
 
 - V1: vienkāršs tests ar jautājumiem, punktu sistēmu un rezultātu.
-- V2: tēla izveide, somas izvēles, retro interfeiss un personalizēta kartīte.
+- V2: tēla izveide, somas izvēles, retro interfeiss, atbilžu fotoattēlu kartītes un personalizēta rezultāta kartīte.
 - V3: papildu iespējas, piemēram, lejupielādējama kartīte un kopīgā statistika, ja tās būs vajadzīgas un īstenojamas.
 
 Pēc katra posma pārbaudīsim, kas darbojas, un dokumentēsim izmaiņas. Aizstāvēšanā svarīgāka ir izpratne par izstrādes procesu nekā funkciju skaits.
@@ -52,5 +53,7 @@ Pēc katra posma pārbaudīsim, kas darbojas, un dokumentēsim izmaiņas. Aizst�
 
 - [Izstrādes procesa žurnāls](process.md)
 - [MI sarunas pieraksts: idejas attīstība](AI/01_idejas_attistiba.md)
+- [Spēles saturs un punktu sistēma](speles_saturs.md)
+- [MI sarunas pieraksts: spēles satura izstrāde](AI/02_speles_satura_izstrade.md)
 
-**Pašreizējais statuss:** izvēlēta tēma, izveidots repozitorijs un sākta dokumentācija. Spēles kods vēl nav izstrādāts.
+**Pašreizējais statuss:** izvēlēta tēma, izveidots repozitorijs un apstiprināti septiņi tipi un 10 jautājumi. Spēles kods vēl nav izstrādāts.
